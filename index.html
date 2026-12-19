@@ -1,0 +1,4440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>서울잠실초등학교 · AI·에듀테크 활용 약속</title>
+  <meta name="description" content="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인을 바탕으로 만든 초등학생 참여형 말랑 점토 키링 공방 웹앱입니다." />
+  <meta property="og:title" content="서울잠실초등학교 · AI·에듀테크 활용 약속" />
+  <meta property="og:description" content="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인을 바탕으로 만든 초등학생 참여형 말랑 점토 키링 공방 웹앱입니다." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --font-title: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+      /* Claymorphism Pastel Canvas & Neutral Surfaces */
+      --bg-grad-1: #fdebf7;
+      --bg-grad-2: #f4f1ff;
+      --bg-grad-3: #e4f3ff;
+      --surface-card: #ffffff;
+      --surface-soft: #f7f5fc;
+      --surface-placeholder: #e6e8ef;
+      --surface-placeholder-border: #cfd4e2;
+
+      /* Ink Colors (WCAG AA Contrast) */
+      --ink-main: #2a243d;
+      --ink-sub: #5d5673;
+      --ink-muted: #84899c;
+
+      /* Primary Lavender Accent (Reference Image) */
+      --accent-top: #b39eff;
+      --accent-mid: #9277f9;
+      --accent-bottom: #7d5ff3;
+      --accent-shadow: rgba(125, 95, 243, 0.34);
+
+      /* Clay Shadows */
+      --clay-card-shadow:
+        0 18px 38px rgba(122, 108, 178, 0.16),
+        0 6px 14px rgba(122, 108, 178, 0.09),
+        inset 0 6px 10px rgba(255, 255, 255, 0.96),
+        inset 0 -8px 14px rgba(164, 152, 214, 0.16);
+
+      --clay-sub-shadow:
+        0 10px 22px rgba(122, 108, 178, 0.12),
+        inset 0 4px 8px rgba(255, 255, 255, 0.92),
+        inset 0 -5px 10px rgba(154, 144, 200, 0.16);
+
+      --clay-btn-shadow:
+        0 10px 22px var(--accent-shadow),
+        inset 0 4px 8px rgba(255, 255, 255, 0.52),
+        inset 0 -6px 10px rgba(84, 57, 194, 0.36);
+
+      --clay-btn-secondary-shadow:
+        0 8px 16px rgba(122, 108, 178, 0.12),
+        inset 0 4px 7px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 8px rgba(154, 144, 200, 0.22);
+
+      --ease-clay: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink-main);
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
+      user-select: none;
+    }
+
+    /* Full Viewport Centering */
+    .viewport {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 0.9dvh, 10px);
+      padding: clamp(6px, 0.9dvh, 12px) 0;
+      overflow: hidden;
+    }
+
+    /* Global Top Sound Toggle Bar (Single control across all screens) */
+    .global-top-bar {
+      position: relative;
+      z-index: 2;
+      width: min(96vw, calc(89dvh * 1.6));
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .sound-toggle-btn {
+      font-family: var(--font-title);
+      font-size: clamp(13px, 1.3vw, 16px);
+      color: var(--ink-main);
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #dfd7f7;
+      border-radius: 999px;
+      padding: clamp(5px, 0.7dvh, 8px) clamp(14px, 1.6vw, 20px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow:
+        0 6px 14px rgba(122, 108, 178, 0.14),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96);
+      transition: transform 150ms var(--ease-clay), background 150ms var(--ease-clay), color 150ms var(--ease-clay), border-color 150ms var(--ease-clay);
+      white-space: nowrap;
+    }
+    .sound-toggle-btn:hover {
+      transform: translateY(-1px);
+    }
+    .sound-toggle-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    .sound-toggle-btn.is-muted {
+      background: rgba(235, 237, 245, 0.9);
+      border-color: #cfd4e2;
+      color: var(--ink-sub);
+    }
+
+    /* Subtle Clay Backdrop Orbs (echoing reference image) */
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-orb--mint {
+      width: clamp(110px, 14vw, 210px);
+      height: clamp(110px, 14vw, 210px);
+      left: 3vw;
+      bottom: 4dvh;
+      background: radial-gradient(circle at 32% 30%, #d4fae8 0%, #8de5bc 62%, #6fd2a5 100%);
+      box-shadow: 0 22px 40px rgba(111, 210, 165, 0.28), inset 0 -10px 18px rgba(56, 158, 113, 0.24);
+      opacity: 0.78;
+    }
+    .bg-orb--butter {
+      width: clamp(90px, 11vw, 170px);
+      height: clamp(90px, 11vw, 170px);
+      right: 4vw;
+      bottom: 8dvh;
+      background: radial-gradient(circle at 30% 28%, #fff4c2 0%, #ffd970 65%, #f5be3b 100%);
+      box-shadow: 0 20px 36px rgba(245, 190, 59, 0.28), inset 0 -10px 18px rgba(196, 134, 14, 0.24);
+      opacity: 0.82;
+    }
+    .bg-orb--pink {
+      width: clamp(80px, 9vw, 140px);
+      height: clamp(80px, 9vw, 140px);
+      right: 6vw;
+      top: 5dvh;
+      background: radial-gradient(circle at 30% 30%, #ffe0ec 0%, #ffa8c8 68%, #f282ae 100%);
+      box-shadow: 0 18px 34px rgba(242, 130, 174, 0.26), inset 0 -8px 14px rgba(186, 62, 114, 0.22);
+      opacity: 0.72;
+    }
+
+    /* 16:10 Locked Tablet Landscape Stage */
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(96vw, calc(89dvh * 1.6));
+      height: min(89dvh, calc(96vw / 1.6));
+      aspect-ratio: 16 / 10;
+      container-type: size;
+      border-radius: clamp(24px, 3cqw, 40px);
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--clay-card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Screen Container */
+    .screen {
+      width: 100%;
+      height: 100%;
+      padding: clamp(16px, 2.4cqw, 34px) clamp(20px, 3cqw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      animation: screenIn 200ms var(--ease-clay);
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Focus Accessibility */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent-bottom);
+      outline-offset: 3px;
+    }
+
+    /* Shared Clay Buttons */
+    .btn {
+      font-family: var(--font-title);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 150ms var(--ease-clay), filter 150ms var(--ease-clay), opacity 150ms var(--ease-clay);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+    }
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      filter: grayscale(40%);
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-mid) 52%, var(--accent-bottom) 100%);
+      box-shadow: var(--clay-btn-shadow);
+      padding: clamp(10px, 1.4cqh, 16px) clamp(24px, 3.2cqw, 44px);
+      font-size: clamp(16px, 1.9cqw, 25px);
+      min-height: 44px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      color: var(--ink-main);
+      background: linear-gradient(180deg, #ffffff 0%, #f1eef9 100%);
+      box-shadow: var(--clay-btn-secondary-shadow);
+      padding: clamp(8px, 1.1cqh, 13px) clamp(16px, 2cqw, 28px);
+      font-size: clamp(14px, 1.45cqw, 19px);
+      min-height: 42px;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(0.99);
+    }
+
+    .btn-sm {
+      padding: clamp(6px, 0.9cqh, 10px) clamp(12px, 1.5cqw, 20px);
+      font-size: clamp(12px, 1.2cqw, 16px);
+      min-height: 36px;
+    }
+
+    /* Clay Card Utility */
+    .clay-card {
+      background: var(--surface-card);
+      border-radius: clamp(20px, 2.4cqw, 32px);
+      box-shadow: var(--clay-card-shadow);
+    }
+    .clay-soft-panel {
+      background: var(--surface-soft);
+      border-radius: clamp(18px, 2cqw, 26px);
+      box-shadow: var(--clay-sub-shadow);
+    }
+
+    /* Gray Placeholders (School Emblem & Badges) */
+    .emblem-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .emblem-slot {
+      width: clamp(44px, 5.2cqw, 68px);
+      height: clamp(44px, 5.2cqw, 68px);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #eceef4 0%, #dcdfe9 100%);
+      box-shadow:
+        0 6px 12px rgba(96, 102, 128, 0.14),
+        inset 0 3px 6px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 8px rgba(130, 136, 160, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(10px, 0.95cqw, 13px);
+      color: #676d82;
+      line-height: 1.2;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .emblem-slot--sm {
+      width: clamp(36px, 3.6cqw, 48px);
+      height: clamp(36px, 3.6cqw, 48px);
+      font-size: clamp(9px, 0.8cqw, 11px);
+    }
+    .emblem-slot.has-image {
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 6px 14px rgba(96, 102, 128, 0.16);
+    }
+    .emblem-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* AI Credit Caption (Required: small gray text directly below AI-generated image/comic/voice) */
+    .ai-credit {
+      margin-top: 4px;
+      font-family: var(--font-body);
+      font-size: clamp(10px, 0.88cqw, 12px);
+      font-weight: 500;
+      color: #8a8fa3;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* Keychain Charm Component */
+    .charm-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 200ms var(--ease-clay), filter 200ms var(--ease-clay), opacity 200ms var(--ease-clay);
+    }
+    .charm-ring {
+      width: clamp(14px, 1.5cqw, 20px);
+      height: clamp(14px, 1.5cqw, 20px);
+      border-radius: 50%;
+      border: clamp(2.5px, 0.3cqw, 4px) solid #c9c3de;
+      background: transparent;
+      margin-bottom: -5px;
+      z-index: 1;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .charm-body {
+      position: relative;
+      width: clamp(64px, 7.2cqw, 96px);
+      height: clamp(64px, 7.2cqw, 96px);
+      border-radius: clamp(18px, 2cqw, 26px);
+      padding: clamp(6px, 0.7cqw, 9px);
+      background: linear-gradient(180deg, var(--charm-light, #e6e8ef) 0%, var(--charm-main, #d2d6e2) 100%);
+      box-shadow:
+        0 10px 18px var(--charm-shadow, rgba(100, 106, 130, 0.18)),
+        inset 0 4px 7px rgba(255, 255, 255, 0.78),
+        inset 0 -6px 10px var(--charm-inner, rgba(100, 106, 130, 0.24));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .charm-inner-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(12px, 1.3cqw, 18px);
+      background: #e5e7ef;
+      border: 2px dashed #c4c9d9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      overflow: hidden;
+      color: #5d6478;
+      font-weight: 700;
+      font-size: clamp(11px, 1.05cqw, 14px);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .charm-inner-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .charm-img-body {
+      position: relative;
+      height: clamp(72px, 8.8cqw, 114px);
+      aspect-ratio: 262 / 320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .charm-img-body img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px var(--charm-shadow, rgba(100, 106, 130, 0.22)));
+      display: block;
+    }
+    .charm-check {
+      position: absolute;
+      right: -4px;
+      bottom: 2px;
+      width: clamp(20px, 2cqw, 26px);
+      height: clamp(20px, 2cqw, 26px);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #62db9d 0%, #31b875 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: clamp(11px, 1.1cqw, 14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(49, 184, 117, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Unearned Badge = Strictly Grayscale */
+    .charm-wrap.is-unearned {
+      filter: grayscale(100%);
+      opacity: 0.72;
+    }
+    .charm-wrap.is-unearned .charm-body {
+      background: linear-gradient(180deg, #eceef3 0%, #d8dbe4 100%);
+      box-shadow:
+        0 6px 12px rgba(90, 96, 116, 0.14),
+        inset 0 3px 6px rgba(255, 255, 255, 0.85),
+        inset 0 -5px 8px rgba(120, 126, 145, 0.22);
+    }
+
+    /* Value Flow Key-Color Accent Overrides */
+    .is-value-flow .flow-step-item.is-active,
+    .is-value-flow .step-kicker,
+    .is-value-flow .pledge-count,
+    .is-value-flow .pledge-item-btn.is-checked .pledge-state-label {
+      color: var(--flow-accent-ink, var(--accent-bottom));
+    }
+    .is-value-flow .explain-visual-col {
+      background: linear-gradient(180deg, #ffffff 0%, var(--flow-tint, #f1edfc) 100%);
+      box-shadow: inset 0 4px 10px var(--flow-inner, rgba(122, 108, 178, 0.12));
+    }
+    .is-value-flow .pledge-item-btn.is-checked .pledge-checkbox {
+      background: linear-gradient(180deg, var(--flow-accent-light) 0%, var(--flow-accent-dark) 100%);
+      color: var(--flow-btn-ink, #ffffff);
+      box-shadow: 0 6px 12px var(--flow-accent-shadow), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
+    .is-value-flow .btn-primary {
+      color: var(--flow-btn-ink, #ffffff);
+      background: linear-gradient(180deg, var(--flow-accent-light) 0%, var(--flow-accent) 52%, var(--flow-accent-dark) 100%);
+      box-shadow:
+        0 10px 22px var(--flow-accent-shadow),
+        inset 0 4px 8px rgba(255, 255, 255, 0.45),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.16);
+    }
+    .is-value-flow .mini-charm.is-current {
+      outline-color: var(--flow-accent-dark, var(--accent-bottom));
+    }
+
+    /* Mini Charm for Top Tray */
+    .mini-tray {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.8cqw, 12px);
+      padding: clamp(5px, 0.7cqh, 8px) clamp(10px, 1.2cqw, 16px);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      box-shadow: var(--clay-sub-shadow);
+    }
+    .mini-charm {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 0.45cqw, 7px);
+      padding: clamp(4px, 0.55cqh, 6px) clamp(8px, 0.9cqw, 12px);
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--charm-light, #e6e8ef) 0%, var(--charm-main, #d2d6e2) 100%);
+      box-shadow:
+        0 4px 8px var(--charm-shadow, rgba(100, 106, 130, 0.14)),
+        inset 0 2px 4px rgba(255, 255, 255, 0.75);
+      color: var(--charm-ink, #4f5568);
+      font-size: clamp(11px, 1.05cqw, 14px);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-clay), filter 160ms var(--ease-clay);
+    }
+    .mini-charm.is-unearned {
+      filter: grayscale(100%);
+      opacity: 0.62;
+      background: linear-gradient(180deg, #eff1f6 0%, #dde0ea 100%);
+      color: #62687c;
+    }
+    .mini-charm.is-current {
+      outline: 2.5px solid var(--accent-bottom);
+      outline-offset: 2px;
+      opacity: 1;
+    }
+    .mini-charm-dot {
+      width: clamp(16px, 1.55cqw, 22px);
+      height: clamp(16px, 1.55cqw, 22px);
+      border-radius: 50%;
+      background: #e5e7ef;
+      border: 1.5px solid rgba(90, 96, 118, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(9px, 0.85cqw, 11px);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mini-charm-dot.has-image {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      width: clamp(18px, 1.7cqw, 24px);
+      height: clamp(20px, 1.9cqw, 26px);
+    }
+    .mini-charm-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* =========================================
+       SCREEN 1: START SCREEN
+       ========================================= */
+    .start-top-notice {
+      text-align: center;
+      font-size: clamp(12px, 1.25cqw, 16px);
+      font-weight: 500;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+      padding-top: 2px;
+    }
+
+    .start-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 1.8cqh, 20px) 0;
+    }
+
+    .start-card {
+      width: 88%;
+      height: 100%;
+      max-height: 76cqh;
+      padding: clamp(18px, 2.6cqh, 32px) clamp(26px, 3.6cqw, 48px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .start-school-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.2cqw, 16px);
+    }
+
+    .start-school-name {
+      font-family: var(--font-title);
+      font-size: clamp(18px, 2cqw, 26px);
+      color: var(--ink-sub);
+    }
+
+    .start-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1cqh, 12px);
+    }
+
+    .start-title {
+      font-family: var(--font-title);
+      font-size: clamp(32px, 4.1cqw, 56px);
+      line-height: 1.15;
+      color: var(--ink-main);
+      text-wrap: balance;
+    }
+
+    .start-subtitle {
+      font-size: clamp(16px, 1.75cqw, 23px);
+      font-weight: 700;
+      color: var(--accent-bottom);
+    }
+
+    .start-preview-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(12px, 2cqw, 28px);
+    }
+
+    .start-preview-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .start-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 0.9cqh, 10px);
+    }
+
+    .start-cta-hint {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      color: var(--ink-muted);
+    }
+
+    .start-bottom-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4cqw, 16px);
+      padding-top: clamp(2px, 0.4cqh, 6px);
+    }
+
+    /* =========================================
+       SCREEN 2: WORKSHOP MAIN (HUB)
+       ========================================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.5cqw, 20px);
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.1cqw, 16px);
+      min-width: 0;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-title);
+      font-size: clamp(18px, 2cqw, 26px);
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .topbar-sep {
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .topbar-sub {
+      font-size: clamp(13px, 1.35cqw, 18px);
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.2cqw, 16px);
+      flex-shrink: 0;
+    }
+
+    .progress-text {
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.7cqw, 22px);
+      color: var(--accent-bottom);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Keychain Showcase Bench on Hub */
+    .hub-bench {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: clamp(10px, 1.8cqh, 20px);
+      padding: clamp(8px, 1.2cqh, 14px) 0;
+      min-height: 0;
+    }
+
+    .keyring-showcase {
+      position: relative;
+      padding: clamp(12px, 1.8cqh, 22px) clamp(18px, 2.5cqw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 1.5cqh, 18px);
+    }
+
+    .keyring-bar {
+      position: relative;
+      width: 86%;
+      height: clamp(10px, 1.3cqh, 14px);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e7e2f7 0%, #c8bfe6 100%);
+      box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.9), 0 4px 8px rgba(122, 108, 178, 0.16);
+    }
+    .keyring-bar::before,
+    .keyring-bar::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(18px, 2cqw, 24px);
+      height: clamp(18px, 2cqw, 24px);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f3efff 0%, #cdc3eb 100%);
+      box-shadow: 0 4px 8px rgba(122, 108, 178, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+    .keyring-bar::before { left: -8px; }
+    .keyring-bar::after { right: -8px; }
+
+    .keyring-charms-row {
+      width: 90%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(10px, 1.5cqw, 22px);
+      margin-top: -12px;
+      justify-items: center;
+    }
+
+    .hub-charm-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(5px, 0.8cqh, 9px);
+      padding: 4px;
+      border-radius: 20px;
+      transition: transform 160ms var(--ease-clay);
+    }
+    .hub-charm-btn:hover {
+      transform: translateY(-4px);
+    }
+    .hub-charm-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .hub-value-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(10px, 1.4cqw, 18px);
+    }
+
+    .value-card {
+      border: none;
+      cursor: pointer;
+      padding: clamp(12px, 1.8cqh, 20px) clamp(10px, 1.1cqw, 16px);
+      border-radius: clamp(18px, 2.2cqw, 28px);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(6px, 1cqh, 12px);
+      text-align: center;
+      transition: transform 160ms var(--ease-clay), box-shadow 160ms var(--ease-clay);
+      min-height: clamp(100px, 19cqh, 160px);
+    }
+    .value-card:hover {
+      transform: translateY(-4px);
+    }
+    .value-card:active {
+      transform: translateY(2px) scale(0.98);
+    }
+    .value-card.is-earned {
+      background: linear-gradient(180deg, #ffffff 0%, var(--card-tint, #f7f4ff) 100%);
+    }
+
+    .value-card-num {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .value-card-title {
+      font-family: var(--font-title);
+      font-size: clamp(18px, 2.05cqw, 27px);
+      color: var(--ink-main);
+    }
+
+    .value-card-status {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .value-card.is-earned .value-card-status {
+      color: #1f8a54;
+    }
+
+    .hub-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .hub-guide-text {
+      font-size: clamp(14px, 1.45cqw, 19px);
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    /* =========================================
+       SCREEN 3: VALUE ACTIVITY FLOW
+       ========================================= */
+    .flow-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4cqw, 20px);
+      flex-shrink: 0;
+    }
+
+    .flow-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.7cqw, 10px);
+      font-size: clamp(13px, 1.25cqw, 16px);
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .flow-step-item.is-active {
+      color: var(--accent-bottom);
+    }
+    .flow-step-item.is-done {
+      color: var(--ink-main);
+    }
+
+    .flow-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 1.8cqh, 20px) 0;
+      min-height: 0;
+    }
+
+    .flow-card {
+      width: 100%;
+      height: 100%;
+      padding: clamp(20px, 3cqh, 36px) clamp(24px, 3.2cqw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .flow-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Explain Step */
+    .explain-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: clamp(18px, 2.8cqw, 40px);
+      align-items: center;
+      min-height: 0;
+    }
+
+    .explain-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2cqh, 22px);
+    }
+
+    .step-kicker {
+      font-size: clamp(13px, 1.3cqw, 17px);
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .step-title {
+      font-family: var(--font-title);
+      font-size: clamp(28px, 3.4cqw, 46px);
+      line-height: 1.2;
+      color: var(--ink-main);
+      text-wrap: balance;
+    }
+
+    .explain-box {
+      padding: clamp(18px, 2.6cqh, 30px) clamp(20px, 2.6cqw, 34px);
+      font-size: clamp(18px, 2.05cqw, 27px);
+      line-height: 1.6;
+      font-weight: 500;
+      color: var(--ink-main);
+      word-break: keep-all;
+    }
+
+    .explain-visual-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.6cqh, 18px);
+      padding: clamp(16px, 2.2cqh, 26px);
+      border-radius: clamp(20px, 2.4cqw, 30px);
+      background: linear-gradient(180deg, #faf8ff 0%, #f1edfc 100%);
+      box-shadow: inset 0 4px 10px rgba(122, 108, 178, 0.1);
+    }
+
+    .explain-visual-caption {
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.75cqw, 23px);
+      color: var(--ink-sub);
+      text-align: center;
+    }
+
+    .explain-media-img {
+      max-width: 100%;
+      max-height: 36cqh;
+      border-radius: 18px;
+      object-fit: contain;
+    }
+
+    /* Comic Step (Single-panel full-view auto-play with HTML/CSS speech bubbles) */
+    .flow-card--comic {
+      padding: clamp(14px, 2cqh, 24px) clamp(20px, 2.8cqw, 36px);
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4cqh, 16px);
+    }
+    .comic-progress-track {
+      width: min(100%, 62cqh);
+      height: clamp(8px, 1.05cqh, 12px);
+      border-radius: 999px;
+      background: #ece8f8;
+      box-shadow: inset 0 2px 4px rgba(96, 86, 138, 0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .comic-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--flow-accent-light, #ffd566) 0%, var(--flow-accent, #ffb830) 100%);
+      will-change: width;
+    }
+    .comic-stage-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .comic-frame-slot {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .comic-stage-frame {
+      position: relative;
+      height: 100%;
+      max-height: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: clamp(16px, 2cqw, 24px);
+      border: 3px solid #2a243d;
+      background: #eef1e6;
+      box-shadow: 0 14px 28px rgba(42, 36, 61, 0.15);
+      overflow: hidden;
+    }
+    .comic-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: comicPanelIn 280ms ease-out;
+    }
+    @keyframes comicPanelIn {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+    .comic-bubble {
+      position: absolute;
+      top: 2.6%;
+      max-width: 92%;
+      background: #ffffff;
+      border: 2.5px solid #2a243d;
+      border-radius: clamp(14px, 1.6cqw, 22px);
+      padding: clamp(5px, 0.85cqh, 10px) clamp(10px, 1.35cqw, 18px);
+      box-shadow: 0 5px 12px rgba(42, 36, 61, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(6px, 0.7cqw, 10px);
+      z-index: 2;
+      animation: comicBubblePop 240ms var(--ease-clay);
+    }
+    .comic-bubble--center {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .comic-bubble--left {
+      left: 3.6%;
+    }
+    .comic-bubble--right {
+      right: 3.6%;
+    }
+    .comic-bubble::before,
+    .comic-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+    .comic-bubble::before {
+      border-width: 11px 8px 0 8px;
+      border-color: #2a243d transparent transparent transparent;
+    }
+    .comic-bubble::after {
+      top: calc(100% - 2.5px);
+      border-width: 9px 6px 0 6px;
+      border-color: #ffffff transparent transparent transparent;
+    }
+    .comic-bubble--center::before { left: 50%; transform: translateX(-50%); }
+    .comic-bubble--center::after  { left: 50%; transform: translateX(-50%); }
+    .comic-bubble--left::before   { left: 22%; transform: translateX(-50%); }
+    .comic-bubble--left::after    { left: 22%; transform: translateX(-50%); }
+    .comic-bubble--right::before  { right: 20%; transform: translateX(50%); }
+    .comic-bubble--right::after   { right: 20%; transform: translateX(50%); }
+    @keyframes comicBubblePop {
+      0% { opacity: 0; margin-top: -5px; }
+      100% { opacity: 1; margin-top: 0; }
+    }
+    .comic-bubble-speaker {
+      font-family: var(--font-title);
+      font-size: clamp(12px, 1.2cqw, 16px);
+      color: var(--flow-accent-ink, #7a5100);
+      background: var(--flow-tint, #fff8e3);
+      border: 1.5px solid var(--flow-accent-light, #ffd566);
+      padding: 2px clamp(7px, 0.7cqw, 10px);
+      border-radius: 999px;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+    .comic-bubble-text {
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1.4cqw, 19px);
+      font-weight: 700;
+      color: #2a243d;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .comic-single-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .comic-single-wrap img {
+      max-width: 100%;
+      max-height: 56cqh;
+      border-radius: 20px;
+      object-fit: contain;
+    }
+
+    /* Mission Step (Ready for future situation mission content) */
+    .mission-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 2.2cqh, 24px);
+      min-height: 0;
+    }
+    .mission-question {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 2.5cqw, 34px);
+      color: var(--ink-main);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+    .mission-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(12px, 1.6cqw, 22px);
+    }
+    .mission-choice-btn {
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: clamp(14px, 2cqh, 22px) clamp(16px, 2cqw, 26px);
+      border-radius: clamp(18px, 2cqw, 24px);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      font-family: var(--font-body);
+      font-size: clamp(16px, 1.7cqw, 22px);
+      font-weight: 700;
+      color: var(--ink-main);
+      transition: transform 150ms var(--ease-clay);
+    }
+    .mission-choice-btn:hover { transform: translateY(-2px); }
+    .mission-choice-btn.is-correct {
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      outline: 3px solid #2fb470;
+    }
+    .mission-choice-btn.is-wrong {
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      outline: 3px solid #e05a84;
+    }
+    .mission-feedback {
+      font-size: clamp(15px, 1.55cqw, 20px);
+      font-weight: 700;
+      color: var(--ink-main);
+      min-height: 1.5em;
+    }
+
+    /* Audio Control (for future AI voice) */
+    .audio-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    /* Pledge Check Step (3 big clay toggle cards) */
+    .pledge-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(10px, 1.8cqh, 20px);
+    }
+
+    .pledge-count {
+      font-family: var(--font-title);
+      font-size: clamp(18px, 2cqw, 26px);
+      color: var(--accent-bottom);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pledge-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 2cqh, 22px);
+      min-height: 0;
+    }
+
+    .pledge-item-btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: clamp(14px, 2.2cqh, 24px) clamp(18px, 2.4cqw, 30px);
+      border-radius: clamp(20px, 2.2cqw, 28px);
+      background: linear-gradient(180deg, #ffffff 0%, #f6f4fc 100%);
+      box-shadow: var(--clay-sub-shadow);
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8cqw, 24px);
+      transition: transform 150ms var(--ease-clay), background 180ms var(--ease-clay);
+      min-height: clamp(64px, 12cqh, 96px);
+    }
+    .pledge-item-btn:hover {
+      transform: translateY(-2px);
+    }
+    .pledge-item-btn:active {
+      transform: translateY(2px) scale(0.99);
+    }
+    .pledge-item-btn.is-checked {
+      background: linear-gradient(180deg, #ffffff 0%, var(--value-tint, #f1ecff) 100%);
+      box-shadow:
+        0 12px 24px rgba(122, 108, 178, 0.16),
+        inset 0 4px 8px rgba(255, 255, 255, 0.96),
+        inset 0 -5px 10px var(--value-inner, rgba(146, 119, 249, 0.2));
+    }
+
+    .pledge-checkbox {
+      width: clamp(36px, 3.8cqw, 48px);
+      height: clamp(36px, 3.8cqw, 48px);
+      border-radius: clamp(12px, 1.3cqw, 16px);
+      background: linear-gradient(180deg, #eceef5 0%, #dce0ec 100%);
+      box-shadow: inset 0 3px 5px rgba(110, 118, 145, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 2.2cqw, 28px);
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-clay), background 180ms var(--ease-clay), color 150ms;
+    }
+    .pledge-item-btn.is-checked .pledge-checkbox {
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-bottom) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 12px var(--accent-shadow), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transform: scale(1.06);
+    }
+
+    .pledge-text-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pledge-num-label {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .pledge-text {
+      font-size: clamp(15px, 1.65cqw, 22px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+    .pledge-source {
+      font-size: clamp(11px, 1.02cqw, 13.5px);
+      font-weight: 500;
+      color: #8a8fa3;
+      line-height: 1.2;
+    }
+
+    .pledge-state-label {
+      font-size: clamp(12px, 1.2cqw, 16px);
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pledge-item-btn.is-checked .pledge-state-label {
+      color: var(--accent-bottom);
+    }
+
+    /* =========================================
+       SCREEN 3-5: BADGE UNLOCK CELEBRATION
+       ========================================= */
+    .celebration-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8cqh, 20px);
+      overflow: hidden;
+    }
+
+    .keyring-hook-assembly {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .big-keyring-hoop {
+      width: clamp(50px, 5.4cqw, 70px);
+      height: clamp(50px, 5.4cqw, 70px);
+      border-radius: 50%;
+      border: clamp(7px, 0.8cqw, 10px) solid #d5ceec;
+      box-shadow:
+        0 8px 18px rgba(122, 108, 178, 0.2),
+        inset 0 3px 6px rgba(255, 255, 255, 0.92),
+        inset 0 -3px 5px rgba(145, 132, 194, 0.28);
+      margin-bottom: -14px;
+      z-index: 1;
+    }
+
+    .celebration-charm {
+      transform-origin: top center;
+      animation:
+        clayPopHang 820ms var(--ease-clay) forwards,
+        charmSway 2.6s ease-in-out 850ms infinite;
+      z-index: 2;
+    }
+
+    .celebration-charm .charm-body {
+      width: clamp(120px, 14cqw, 180px);
+      height: clamp(120px, 14cqw, 180px);
+      border-radius: clamp(28px, 3.2cqw, 42px);
+      padding: clamp(11px, 1.3cqw, 16px);
+    }
+    .celebration-charm .charm-img-body {
+      height: clamp(134px, 16.5cqw, 206px);
+    }
+    .celebration-charm .charm-inner-slot {
+      border-radius: clamp(18px, 2cqw, 26px);
+      font-size: clamp(16px, 1.75cqw, 23px);
+    }
+    .celebration-charm .charm-ring {
+      width: clamp(22px, 2.2cqw, 28px);
+      height: clamp(22px, 2.2cqw, 28px);
+      border-width: clamp(4px, 0.45cqw, 6px);
+      margin-bottom: -7px;
+    }
+
+    @keyframes clayPopHang {
+      0%   { opacity: 0; transform: translateY(48px) scale(0.55, 0.45); }
+      38%  { opacity: 1; transform: translateY(-12px) scale(1.14, 0.88); }
+      58%  { transform: translateY(5px) scale(0.92, 1.08); }
+      76%  { transform: translateY(-2px) scale(1.04, 0.97) rotate(-5deg); }
+      90%  { transform: rotate(3.5deg) scale(1); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes charmSway {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50%      { transform: rotate(2.4deg); }
+    }
+
+    /* Star Dust Confetti Particles */
+    .stardust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .star-particle {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: var(--sz, 14px);
+      height: var(--sz, 14px);
+      background: var(--col, #ffe382);
+      border-radius: 4px;
+      opacity: 0;
+      animation: starBurst var(--dur, 1100ms) var(--ease-clay) var(--delay, 120ms) forwards;
+    }
+    .star-particle--star {
+      clip-path: polygon(50% 0%, 63% 35%, 100% 38%, 72% 62%, 82% 100%, 50% 78%, 18% 100%, 28% 62%, 0% 38%, 37% 35%);
+    }
+    .star-particle--dot {
+      border-radius: 50%;
+    }
+    @keyframes starBurst {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+      18%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot)); }
+    }
+
+    .celebration-title {
+      font-family: var(--font-title);
+      font-size: clamp(26px, 3.2cqw, 44px);
+      color: var(--ink-main);
+      text-align: center;
+    }
+
+    .celebration-sub {
+      font-size: clamp(16px, 1.75cqw, 22px);
+      font-weight: 700;
+      color: var(--ink-sub);
+      text-align: center;
+    }
+
+    /* =========================================
+       SCREEN 4: HORIZONTAL CERTIFICATE BOARD
+       ========================================= */
+    .cert-screen {
+      padding: clamp(12px, 1.8cqw, 24px) clamp(18px, 2.4cqw, 34px);
+      gap: clamp(10px, 1.5cqh, 16px);
+    }
+
+    .cert-board {
+      flex: 1;
+      min-height: 0;
+      padding: clamp(14px, 2cqh, 24px) clamp(18px, 2.2cqw, 30px);
+      border-radius: clamp(22px, 2.6cqw, 34px);
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+      border: clamp(4px, 0.55cqw, 7px) solid #e4dcfb;
+      box-shadow: var(--clay-card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4cqh, 16px);
+      overflow: hidden;
+    }
+
+    .cert-header {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.7cqh, 8px);
+      flex-shrink: 0;
+    }
+
+    .cert-header-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(10px, 1.5cqw, 20px);
+    }
+
+    .cert-school-lockup {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 0.9cqw, 12px);
+      justify-self: start;
+    }
+    .cert-school-name {
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.45cqw, 19px);
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .cert-title-center {
+      text-align: center;
+      min-width: 0;
+    }
+    .cert-title {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 2.65cqw, 35px);
+      color: var(--ink-main);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .cert-statement {
+      text-align: center;
+      font-size: clamp(11.5px, 1.18cqw, 15.5px);
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cert-badges-wrap {
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cert-badges-strip {
+      display: flex;
+      align-items: center;
+      gap: clamp(5px, 0.55cqw, 8px);
+    }
+    .cert-mini-badge {
+      width: clamp(36px, 3.7cqw, 50px);
+      height: clamp(36px, 3.7cqw, 50px);
+      border-radius: clamp(10px, 1.1cqw, 14px);
+      padding: 4px;
+      background: linear-gradient(180deg, var(--charm-light) 0%, var(--charm-main) 100%);
+      box-shadow: 0 5px 10px var(--charm-shadow), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-mini-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(6px, 0.7cqw, 10px);
+      background: #e6e8f0;
+      border: 1.5px dashed #bfc5d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(8px, 0.75cqw, 10px);
+      font-weight: 700;
+      color: #555c70;
+      line-height: 1.1;
+      overflow: hidden;
+    }
+    .cert-mini-badge-img {
+      height: clamp(40px, 4.4cqw, 56px);
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 7px var(--charm-shadow, rgba(100, 106, 130, 0.2)));
+      display: block;
+    }
+
+    /* 5-Value 15-Pledge Grid */
+    .cert-values-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(8px, 1cqw, 14px);
+    }
+
+    .cert-val-col {
+      background: var(--col-bg, #f8f6ff);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      padding: clamp(8px, 1.1cqh, 13px) clamp(8px, 0.9cqw, 12px);
+      box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.9), 0 5px 12px rgba(122, 108, 178, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.7cqh, 8px);
+      overflow: hidden;
+    }
+
+    .cert-val-head {
+      font-family: var(--font-title);
+      font-size: clamp(13px, 1.38cqw, 18px);
+      color: var(--col-ink, #2a243d);
+      text-align: center;
+      padding-bottom: clamp(4px, 0.45cqh, 6px);
+      border-bottom: 1.5px solid rgba(42, 36, 61, 0.09);
+      flex-shrink: 0;
+    }
+
+    .cert-val-list {
+      list-style: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(4px, 0.5cqh, 7px);
+    }
+
+    .cert-val-list li {
+      font-size: clamp(9.5px, 0.94cqw, 12.5px);
+      font-weight: 500;
+      color: var(--ink-main);
+      line-height: 1.28;
+      word-break: keep-all;
+      display: flex;
+      gap: 4px;
+    }
+    .cert-val-list li span.idx {
+      font-weight: 700;
+      color: var(--col-ink, #5d5673);
+      flex-shrink: 0;
+    }
+
+    /* Certificate Bottom: Date + Name + Signature */
+    .cert-footer {
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr 1.65fr;
+      align-items: stretch;
+      gap: clamp(10px, 1.4cqw, 18px);
+      flex-shrink: 0;
+      height: clamp(64px, 12.5cqh, 96px);
+    }
+
+    .cert-meta-box {
+      background: var(--surface-soft);
+      border-radius: clamp(14px, 1.5cqw, 20px);
+      padding: clamp(6px, 0.9cqh, 10px) clamp(12px, 1.3cqw, 16px);
+      box-shadow: inset 0 2px 5px rgba(122, 108, 178, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .cert-field-label {
+      font-size: clamp(11px, 1cqw, 13px);
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cert-date-value {
+      font-family: var(--font-title);
+      font-size: clamp(15px, 1.55cqw, 21px);
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cert-name-input {
+      width: 100%;
+      border: 2px solid #dcd6f2;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: clamp(5px, 0.7cqh, 8px) clamp(10px, 1cqw, 14px);
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.65cqw, 22px);
+      color: var(--ink-main);
+      user-select: text;
+    }
+    .cert-name-input::placeholder {
+      color: #a6aac0;
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1.25cqw, 16px);
+      font-weight: 500;
+    }
+
+    .sig-box {
+      background: var(--surface-soft);
+      border-radius: clamp(14px, 1.5cqw, 20px);
+      padding: clamp(5px, 0.7cqh, 8px) clamp(10px, 1.1cqw, 14px);
+      box-shadow: inset 0 2px 5px rgba(122, 108, 178, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sig-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sig-clear-btn {
+      border: none;
+      background: #ffffff;
+      color: var(--ink-sub);
+      font-family: var(--font-body);
+      font-size: clamp(11px, 0.95cqw, 13px);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(122, 108, 178, 0.14);
+    }
+    .sig-clear-btn:hover {
+      color: var(--accent-bottom);
+    }
+    .sig-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+      border: 2px dashed #cfc8ea;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 1.15cqw, 15px);
+      color: #a6aac0;
+      pointer-events: none;
+    }
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Non-blocking Toast Message */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(18px, 3cqh, 30px);
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(42, 36, 61, 0.92);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1.35cqw, 17px);
+      font-weight: 700;
+      padding: clamp(9px, 1.2cqh, 13px) clamp(18px, 2.2cqw, 28px);
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(42, 36, 61, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-clay), transform 180ms var(--ease-clay);
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       SCREEN 5: PRINTABLE STICKERS
+       ========================================= */
+    .sticker-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(6px, 0.8cqw, 10px);
+      padding: clamp(5px, 0.7cqh, 8px);
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(122, 108, 178, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .sticker-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-family: var(--font-title);
+      font-size: clamp(13px, 1.35cqw, 18px);
+      padding: clamp(7px, 1cqh, 11px) clamp(16px, 2cqw, 26px);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 180ms var(--ease-clay), color 180ms var(--ease-clay), box-shadow 180ms var(--ease-clay);
+      white-space: nowrap;
+    }
+    .sticker-tab:hover {
+      color: var(--ink-main);
+    }
+    .sticker-tab.is-active {
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-bottom) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(122, 92, 224, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    .sticker-preview-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.1cqh, 14px);
+      padding: clamp(14px, 2cqh, 22px) clamp(18px, 2.4cqw, 30px);
+    }
+    .sticker-canvas-frame {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sticker-preview-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: clamp(10px, 1.2cqw, 16px);
+      box-shadow: 0 14px 28px rgba(42, 36, 61, 0.14);
+      background: #e5e7eb;
+    }
+    .sticker-preview-caption {
+      flex-shrink: 0;
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 500;
+      color: var(--ink-sub);
+      text-align: center;
+    }
+
+    /* Hidden Print Container (visible only during window.print()) */
+    #print-sheet {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+      .viewport {
+        display: none !important;
+      }
+      #print-sheet {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        box-sizing: border-box;
+        overflow: hidden;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      #print-sheet.is-nameplate {
+        align-items: flex-start;
+        padding: 16mm 10mm;
+      }
+      #print-sheet.is-practice {
+        padding: 0;
+        background: #e5e7eb;
+      }
+      #print-sheet .print-img--nameplate {
+        width: 190mm;
+        height: auto;
+        display: block;
+      }
+      #print-sheet .print-img--practice {
+        width: 210mm;
+        height: 297mm;
+        object-fit: contain;
+        display: block;
+      }
+      /* Fallback DOM print layout when file:// prevents canvas export */
+      .print-fallback-nameplate {
+        width: 190mm;
+        background: #e5e7eb;
+        padding: 3mm;
+        border-radius: 5mm;
+        box-sizing: border-box;
+      }
+      .print-fallback-nameplate-inner {
+        background: #ffffff;
+        border: 0.8mm solid #d4c9f5;
+        border-radius: 4mm;
+        padding: 4mm 5mm 3mm;
+      }
+      .print-fallback-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4mm;
+        padding-bottom: 3mm;
+        border-bottom: 0.4mm solid #eae5f9;
+      }
+      .print-fallback-brand {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+      }
+      .print-fallback-brand img {
+        width: 14mm;
+        height: 14mm;
+        object-fit: contain;
+      }
+      .print-fallback-blanks {
+        background: #f7f5fc;
+        border: 0.5mm solid #d9d2f2;
+        border-radius: 3mm;
+        padding: 3.5mm 4.5mm;
+        font-size: 11pt;
+        font-weight: 700;
+        color: #2a243d;
+        white-space: nowrap;
+      }
+      .print-fallback-badges {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2.5mm;
+        margin-top: 3mm;
+      }
+      .print-fallback-badge-card {
+        border-radius: 3mm;
+        padding: 2mm 1.5mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5mm;
+      }
+      .print-fallback-badge-card img {
+        height: 22mm;
+        width: auto;
+        object-fit: contain;
+      }
+      .print-fallback-practice {
+        width: 210mm;
+        height: 297mm;
+        background: #e5e7eb;
+        padding: 9mm 10mm 14mm;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .print-fallback-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+        gap: 4mm;
+        flex: 1;
+        align-items: center;
+        justify-items: center;
+      }
+      .print-fallback-grid img {
+        width: 33mm;
+        height: auto;
+        object-fit: contain;
+      }
+      .print-fallback-credit {
+        text-align: center;
+        font-size: 9pt;
+        color: #6b7280;
+        margin-top: 2mm;
+      }
+    }
+
+    /* =========================================
+       SCREEN 6: COMIC GALLERY (만화 모아보기)
+       ========================================= */
+    .gallery-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(10px, 1.6cqh, 18px);
+      padding: clamp(18px, 2.6cqh, 30px) clamp(20px, 2.6cqw, 34px);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(10px, 1.3cqw, 18px);
+      align-items: stretch;
+    }
+    .gallery-card {
+      border: 2.5px solid var(--gallery-light, #dfd7f7);
+      border-radius: clamp(16px, 1.8cqw, 24px);
+      background: var(--gallery-tint, #f7f5fc);
+      padding: clamp(8px, 1cqw, 12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 0.9cqh, 10px);
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(42, 36, 61, 0.08), inset 0 3px 6px rgba(255, 255, 255, 0.9);
+      transition: transform 180ms var(--ease-clay), box-shadow 180ms var(--ease-clay);
+      text-align: center;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(42, 36, 61, 0.14), inset 0 3px 6px rgba(255, 255, 255, 0.95);
+    }
+    .gallery-card:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: clamp(11px, 1.3cqw, 16px);
+      border: 2px solid #2a243d;
+      overflow: hidden;
+      background: #eef1e6;
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-card-num {
+      font-family: var(--font-title);
+      font-size: clamp(12px, 1.15cqw, 15px);
+      color: var(--gallery-ink, #5d5673);
+      line-height: 1.1;
+    }
+    .gallery-card-title {
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.7cqw, 23px);
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+    .gallery-card-sub {
+      font-size: clamp(11px, 1cqw, 13px);
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="bg-orb bg-orb--mint" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--butter" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--pink" aria-hidden="true"></div>
+
+    <div class="global-top-bar">
+      <button type="button" class="sound-toggle-btn" id="btn-global-sound" aria-pressed="true">소리 켜짐</button>
+    </div>
+    <main class="stage" id="app-stage" aria-live="polite"></main>
+    <div class="toast" id="app-toast" role="status" aria-live="assertive"></div>
+  </div>
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <script>
+    /* =========================================================================
+       ★ 여기만 고치면 웹앱의 모든 글·그림·목소리가 바뀝니다 (콘텐츠 설정) ★
+       - 학교명, 약속 이름, 교표, 배지, 4컷 만화, 설명, 상황 미션, 약속 15개
+       - 그림·만화·목소리를 생성형 AI로 만들어 넣었을 때 isAiGenerated: true로 두면
+         해당 그림·만화·목소리 바로 아래에 작은 회색 글씨로 '생성형 AI로 제작'이 자동 표시됩니다.
+       - comic(4컷 만화)과 mission(상황 미션)은 비워 두면 자동으로 건너뛰고
+         내용을 채우면 [만화 → 설명 → 미션 → 약속 → 배지] 순서로 자동 열립니다.
+       ========================================================================= */
+    const APP_CONTENT = {
+      schoolName: "서울잠실초등학교",
+      pledgeTitle: "AI·에듀테크 활용 약속",
+      workshopName: "말랑 점토 키링 공방",
+      guidelineNotice: "이 웹앱은 서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인」을 바탕으로 만들었습니다.",
+      aiCreditText: "생성형 AI로 제작",
+      badgeAiCreditText: "배지 그림: 생성형 AI로 제작",
+
+      /* 교표 설정 */
+      emblem: {
+        label: "교표 자리",
+        imageUrl: "/assets/aistudio/image_1fee7f28.png",
+        isAiGenerated: false
+      },
+
+      /* 다짐서 설정 */
+      certificate: {
+        title: "AI·에듀테크 활용 다짐서",
+        statement: "나는 서울잠실초등학교 학생으로서 아래 15가지 약속을 지키며 AI·에듀테크를 바르고 슬기롭게 활용하겠습니다.",
+        fileNamePrefix: "서울잠실초등학교_AI에듀테크_활용약속_다짐서"
+      },
+
+      /* 5대 핵심 가치 (주도성 · 합목적성 · 포용성 · 안전성 · 투명성) */
+      values: [
+        {
+          id: "agency",
+          order: 1,
+          name: "주도성",
+          badgeName: "주도성 배지",
+          badgeImage: "/assets/badges/badge_1_agency.png",
+          badgeImageIsAi: true,
+          theme: {
+            light: "#FFD566",
+            main: "#FFB830",
+            dark: "#E5980A",
+            tint: "#FFF8E3",
+            ink: "#7A5100",
+            btnInk: "#472E00",
+            shadow: "rgba(232, 165, 22, 0.32)",
+            inner: "rgba(219, 150, 14, 0.22)"
+          },
+          comic: {
+            title: "주도성 4컷 만화",
+            imageUrl: "",
+            durationMs: 6000,
+            creditText: "그림·목소리: 생성형 AI로 제작",
+            panels: [
+              {
+                imageUrl: "/assets/comics/agency_panel_1.png",
+                audioUrl: "assets/audio/agency_panel_1.wav",
+                speaker: "지우",
+                dialogue: "오늘 탐구 활동, 내 생각을 써야 하네.",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "/assets/comics/agency_panel_2.png",
+                audioUrl: "assets/audio/agency_panel_2.wav",
+                speaker: "지우",
+                dialogue: "어렵다… 그냥 디벗으로 바로 찾아볼까?",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "/assets/comics/agency_panel_3.png",
+                audioUrl: "assets/audio/agency_panel_3.wav",
+                speaker: "민수",
+                dialogue: "지우야, 쓰기 전에 먼저 생각해 보자!",
+                bubbleAlign: "right"
+              },
+              {
+                imageUrl: "/assets/comics/agency_panel_4.png",
+                audioUrl: "assets/audio/agency_panel_4.wav",
+                speaker: "지우",
+                dialogue: "맞아! 내 생각부터 적고 찾아볼래.",
+                bubbleAlign: "left"
+              }
+            ],
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          explain: {
+            body: "기술은 공부를 돕는 도구이며, 스스로 생각하고 결정해요.",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          mission: {
+            question: "",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true,
+            choices: []
+          },
+          pledges: [
+            { text: "디벗과 에듀테크를 쓰기 전에 스스로 먼저 생각하는 시간을 갖겠습니다.", source: "활용 전·40쪽" },
+            { text: "찾은 정보가 맞는지 책이나 선생님께 다시 확인하겠습니다.", source: "활용 중·40쪽" },
+            { text: "학습 기록을 보며 나의 성장 과정을 스스로 확인하겠습니다.", source: "활용 후·41쪽" }
+          ]
+        },
+        {
+          id: "purpose",
+          order: 2,
+          name: "합목적성",
+          badgeName: "합목적성 배지",
+          badgeImage: "/assets/badges/badge_2_purpose.png",
+          badgeImageIsAi: true,
+          theme: {
+            light: "#68C9FF",
+            main: "#38B6FF",
+            dark: "#148EE0",
+            tint: "#EAF6FF",
+            ink: "#0B568A",
+            btnInk: "#FFFFFF",
+            shadow: "rgba(38, 162, 240, 0.32)",
+            inner: "rgba(24, 138, 214, 0.22)"
+          },
+          comic: {
+            title: "합목적성 4컷 만화",
+            imageUrl: "",
+            durationMs: 6000,
+            creditText: "그림·목소리: 생성형 AI로 제작",
+            panels: [
+              {
+                imageUrl: "assets/comics/purpose_panel_1.png",
+                audioUrl: "assets/audio/purpose_panel_1.wav",
+                speaker: "지우",
+                dialogue: "과학 시간, 나뭇잎을 조사해야 해.",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/purpose_panel_2.png",
+                audioUrl: "assets/audio/purpose_panel_2.wav",
+                speaker: "지우",
+                dialogue: "우와, 귀여운 고양이 영상부터 볼까?",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/purpose_panel_3.png",
+                audioUrl: "assets/audio/purpose_panel_3.wav",
+                speaker: "민수",
+                dialogue: "지우야, 우리 공부 목표에 맞게 찾자!",
+                bubbleAlign: "right"
+              },
+              {
+                imageUrl: "assets/comics/purpose_panel_4.png",
+                audioUrl: "assets/audio/purpose_panel_4.wav",
+                speaker: "지우",
+                dialogue: "맞아! 나뭇잎 자료부터 살펴볼게.",
+                bubbleAlign: "left"
+              }
+            ],
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          explain: {
+            body: "나의 배움과 성장에 도움이 될 때만 알맞게 기술을 활용해요.",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          mission: {
+            question: "",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true,
+            choices: []
+          },
+          pledges: [
+            { text: "디벗과 에듀테크를 수업을 위한 학습 도구로만 사용하겠습니다.", source: "활용 전·40쪽" },
+            { text: "단순한 호기심이나 재미가 아니라 원래 정한 공부 목표에 맞게 활용하겠습니다.", source: "활용 중·40쪽" },
+            { text: "학습 목적 없이 무분별하게 사용하지 않겠습니다.", source: "활용 후·41쪽" }
+          ]
+        },
+        {
+          id: "inclusion",
+          order: 3,
+          name: "포용성",
+          badgeName: "포용성 배지",
+          badgeImage: "/assets/badges/badge_3_inclusion.png",
+          badgeImageIsAi: true,
+          theme: {
+            light: "#5BE3B0",
+            main: "#2ED497",
+            dark: "#17AD76",
+            tint: "#E8FBF3",
+            ink: "#0B6B46",
+            btnInk: "#06402A",
+            shadow: "rgba(32, 194, 134, 0.3)",
+            inner: "rgba(24, 163, 111, 0.22)"
+          },
+          comic: {
+            title: "포용성 4컷 만화",
+            imageUrl: "",
+            durationMs: 6000,
+            creditText: "그림·목소리: 생성형 AI로 제작",
+            panels: [
+              {
+                imageUrl: "assets/comics/inclusion_panel_1.png",
+                audioUrl: "assets/audio/inclusion_panel_1.wav",
+                speaker: "지우",
+                dialogue: "모둠 활동인데 나는 거의 다 했어.",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/inclusion_panel_2.png",
+                audioUrl: "assets/audio/inclusion_panel_2.wav",
+                speaker: "지우",
+                dialogue: "내 것만 빨리 끝내고 제출해야지!",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/inclusion_panel_3.png",
+                audioUrl: "assets/audio/inclusion_panel_3.wav",
+                speaker: "지우",
+                dialogue: "어? 민수가 아직 어려워하고 있네.",
+                bubbleAlign: "left"
+              },
+              {
+                imageUrl: "assets/comics/inclusion_panel_4.png",
+                audioUrl: "assets/audio/inclusion_panel_4.wav",
+                speaker: "지우",
+                dialogue: "민수야, 같이 보고 함께 완성하자!",
+                bubbleAlign: "left"
+              }
+            ],
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          explain: {
+            body: "누구도 소외되지 않고 모든 친구가 함께 참여하며 배워요.",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          mission: {
+            question: "",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true,
+            choices: []
+          },
+          pledges: [
+            { text: "사용하기 전에 선생님, 친구와 함께 협력하는 자세를 먼저 준비하겠습니다.", source: "활용 전·40쪽" },
+            { text: "온·오프라인에서 친구와 다른 사람을 존중하는 말과 행동을 하겠습니다.", source: "활용 중·40쪽" },
+            { text: "나 혼자만의 성취가 아니라 친구들과 함께 성장하도록 노력하겠습니다.", source: "활용 후·41쪽" }
+          ]
+        },
+        {
+          id: "safety",
+          order: 4,
+          name: "안전성",
+          badgeName: "안전성 배지",
+          badgeImage: "/assets/badges/badge_4_safety.png",
+          badgeImageIsAi: true,
+          theme: {
+            light: "#FF91B7",
+            main: "#FF6B9D",
+            dark: "#E3467D",
+            tint: "#FFF0F5",
+            ink: "#A31B4C",
+            btnInk: "#FFFFFF",
+            shadow: "rgba(240, 86, 140, 0.32)",
+            inner: "rgba(217, 68, 120, 0.22)"
+          },
+          comic: {
+            title: "안전성 4컷 만화",
+            imageUrl: "",
+            durationMs: 6000,
+            creditText: "그림·목소리: 생성형 AI로 제작",
+            panels: [
+              {
+                imageUrl: "assets/comics/safety_panel_1.png",
+                audioUrl: "assets/audio/safety_panel_1.wav",
+                speaker: "지우",
+                dialogue: "디벗으로 수업 사이트에 들어가 볼까?",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/safety_panel_2.png",
+                audioUrl: "assets/audio/safety_panel_2.wav",
+                speaker: "지우",
+                dialogue: "어? 이름이랑 번호를 적으라고 뜨네.",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/safety_panel_3.png",
+                audioUrl: "assets/audio/safety_panel_3.wav",
+                speaker: "선생님",
+                dialogue: "잠깐! 개인정보는 함부로 적으면 안 돼.",
+                bubbleAlign: "right"
+              },
+              {
+                imageUrl: "assets/comics/safety_panel_4.png",
+                audioUrl: "assets/audio/safety_panel_4.wav",
+                speaker: "지우",
+                dialogue: "네! 창을 닫고 선생님께 여쭤볼게요.",
+                bubbleAlign: "left"
+              }
+            ],
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          explain: {
+            body: "몸과 마음, 개인정보를 위험으로부터 안전하게 지켜요.",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          mission: {
+            question: "",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true,
+            choices: []
+          },
+          pledges: [
+            { text: "이름·주소·전화번호 같은 개인정보와 디벗 계정 정보를 다른 사람에게 알리거나 함부로 입력하지 않겠습니다.", source: "활용 전·40쪽" },
+            { text: "수업 중에 디벗으로 게임, 유튜브, SNS 등 수업과 관계없는 내용을 보지 않겠습니다.", source: "활용 중·40쪽" },
+            { text: "불편하거나 이상한 내용을 보게 되면 선생님이나 부모님께 바로 이야기하겠습니다.", source: "활용 후·41쪽" }
+          ]
+        },
+        {
+          id: "transparency",
+          order: 5,
+          name: "투명성",
+          badgeName: "투명성 배지",
+          badgeImage: "/assets/badges/badge_5_transparency.png",
+          badgeImageIsAi: true,
+          theme: {
+            light: "#B79FFF",
+            main: "#9B7BFF",
+            dark: "#7A54F2",
+            tint: "#F3EEFF",
+            ink: "#522BC7",
+            btnInk: "#FFFFFF",
+            shadow: "rgba(130, 96, 245, 0.34)",
+            inner: "rgba(110, 76, 224, 0.24)"
+          },
+          comic: {
+            title: "투명성 4컷 만화",
+            imageUrl: "",
+            durationMs: 6000,
+            creditText: "그림·목소리: 생성형 AI로 제작",
+            panels: [
+              {
+                imageUrl: "assets/comics/transparency_panel_1.png",
+                audioUrl: "assets/audio/transparency_panel_1.wav",
+                speaker: "지우",
+                dialogue: "디벗 자료로 발표 공책을 잘 꾸몄어.",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/transparency_panel_2.png",
+                audioUrl: "assets/audio/transparency_panel_2.wav",
+                speaker: "지우",
+                dialogue: "그냥 내가 다 만든 걸로 내 볼까?",
+                bubbleAlign: "center"
+              },
+              {
+                imageUrl: "assets/comics/transparency_panel_3.png",
+                audioUrl: "assets/audio/transparency_panel_3.wav",
+                speaker: "민수",
+                dialogue: "어디서 가져온 자료인지 꼭 적어야 해!",
+                bubbleAlign: "left"
+              },
+              {
+                imageUrl: "assets/comics/transparency_panel_4.png",
+                audioUrl: "assets/audio/transparency_panel_4.wav",
+                speaker: "지우",
+                dialogue: "알았어! 아래에 출처를 솔직히 적을래.",
+                bubbleAlign: "right"
+              }
+            ],
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          explain: {
+            body: "어디서 어떤 도움을 받았는지 솔직하게 밝혀 믿음을 쌓아요.",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true
+          },
+          mission: {
+            question: "",
+            imageUrl: "",
+            audioUrl: "",
+            isAiGenerated: true,
+            choices: []
+          },
+          pledges: [
+            { text: "사용하기 전에 디벗과 에듀테크를 어디까지 써도 되는지 선생님께 먼저 안내받겠습니다.", source: "활용 전·40쪽" },
+            { text: "결과물을 만들 때 가져온 자료의 출처를 정직하게 밝히고 표시하겠습니다.", source: "활용 중·40쪽" },
+            { text: "자료를 참고한 부분과 내가 스스로 생각한 부분을 구분하여 밝히겠습니다.", source: "활용 후·41쪽" }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       애플리케이션 상태 (메모리 안에서만 유지 · 저장소 및 서버 전송 없음)
+       ========================================================================= */
+    const state = {
+      screen: "start",        // "start" | "hub" | "flow" | "certificate" | "stickers" | "comics"
+      activeValueIdx: 0,      // 0..4
+      activeStep: "explain",  // "comic" | "explain" | "mission" | "pledge" | "badge"
+      activeComicPanelIdx: 0, // 0..3
+      galleryComicIdx: null,  // null(목록) | 0..4(재생 중)
+      activeStickerTab: "nameplate", // "nameplate" | "practice"
+      soundEnabled: true,     // 전체 소리 켜짐/꺼짐
+      earnedBadges: new Set(),
+      checkedPledges: {},     // { valueId: [bool, bool, bool] }
+      missionState: {},       // { valueId: { selectedIdx, passed } }
+      studentName: "",
+      signatureStrokes: [],   // Array<Array<{ x: number, y: number }>> (normalized 0..1)
+      currentAudio: null
+    };
+
+    APP_CONTENT.values.forEach(function (v) {
+      state.checkedPledges[v.id] = v.pledges.map(function () { return false; });
+      state.missionState[v.id] = { selectedIdx: -1, passed: false };
+    });
+
+    const stageEl = document.getElementById("app-stage");
+    const toastEl = document.getElementById("app-toast");
+    const globalSoundBtn = document.getElementById("btn-global-sound");
+    let toastTimer = null;
+    let comicTimer = null;
+    let comicRunToken = 0;
+
+    function updateGlobalSoundButton() {
+      if (!globalSoundBtn) return;
+      globalSoundBtn.textContent = state.soundEnabled ? "소리 켜짐" : "소리 꺼짐";
+      globalSoundBtn.setAttribute("aria-pressed", state.soundEnabled ? "true" : "false");
+      globalSoundBtn.classList.toggle("is-muted", !state.soundEnabled);
+    }
+
+    function stopComicTimer() {
+      comicRunToken += 1;
+      if (comicTimer !== null) {
+        clearTimeout(comicTimer);
+        comicTimer = null;
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove("is-visible");
+      }, 2400);
+    }
+
+    function stopCurrentAudio() {
+      if (state.currentAudio) {
+        state.currentAudio.onended = null;
+        state.currentAudio.onerror = null;
+        state.currentAudio.onloadedmetadata = null;
+        state.currentAudio.pause();
+        state.currentAudio.currentTime = 0;
+        state.currentAudio = null;
+      }
+    }
+
+    function playAudio(url) {
+      stopCurrentAudio();
+      if (!url || !state.soundEnabled) return;
+      try {
+        const audio = new Audio(url);
+        state.currentAudio = audio;
+        audio.play().catch(function () {
+          showToast("목소리 파일을 재생할 수 없어요.");
+        });
+      } catch (e) {
+        showToast("목소리 파일을 재생할 수 없어요.");
+      }
+    }
+
+    function animateComicProgress(startPct, endPct, durationMs) {
+      const fillEl = document.getElementById("comic-progress-fill");
+      if (!fillEl) return;
+      fillEl.style.transition = "none";
+      fillEl.style.width = startPct + "%";
+      void fillEl.offsetWidth;
+      fillEl.style.transition = "width " + durationMs + "ms linear";
+      fillEl.style.width = endPct + "%";
+    }
+
+    function startComicPanelPlayback(val, steps, stepIdx, isGallery) {
+      const panels = Array.isArray(val.comic.panels) ? val.comic.panels : [];
+      if (panels.length === 0) return;
+
+      const fallbackMs = val.comic.durationMs || 6000;
+      const total = panels.length;
+      const currentIdx = Math.min(state.activeComicPanelIdx, total - 1);
+      const panel = panels[currentIdx];
+      const expectedValIdx = isGallery ? state.galleryComicIdx : state.activeValueIdx;
+
+      stopCurrentAudio();
+      stopComicTimer();
+      const myToken = comicRunToken;
+
+      const startPct = (currentIdx / total) * 100;
+      const endPct = ((currentIdx + 1) / total) * 100;
+      let didAdvance = false;
+
+      function advancePanel() {
+        if (didAdvance) return;
+        if (myToken !== comicRunToken) return;
+        if (isGallery) {
+          if (state.screen !== "comics" || state.galleryComicIdx !== expectedValIdx) return;
+        } else {
+          if (state.screen !== "flow" || state.activeStep !== "comic" || state.activeValueIdx !== expectedValIdx) return;
+        }
+        didAdvance = true;
+        stopCurrentAudio();
+        stopComicTimer();
+        if (currentIdx + 1 < total) {
+          state.activeComicPanelIdx = currentIdx + 1;
+          if (isGallery) renderComicGalleryScreen();
+          else renderFlowScreen();
+        } else {
+          state.activeComicPanelIdx = 0;
+          if (isGallery) {
+            state.galleryComicIdx = null;
+            renderComicGalleryScreen();
+          } else {
+            const nextStep = steps[stepIdx + 1] || "explain";
+            state.activeStep = nextStep;
+            render();
+          }
+        }
+      }
+
+      function runFallbackTimer(ms) {
+        if (didAdvance || myToken !== comicRunToken) return;
+        if (comicTimer !== null) {
+          clearTimeout(comicTimer);
+          comicTimer = null;
+        }
+        animateComicProgress(startPct, endPct, ms);
+        comicTimer = setTimeout(advancePanel, ms);
+      }
+
+      if (!state.soundEnabled || !panel.audioUrl) {
+        runFallbackTimer(fallbackMs);
+        return;
+      }
+
+      let audio = null;
+      try {
+        audio = new Audio(panel.audioUrl);
+        state.currentAudio = audio;
+      } catch (err) {
+        runFallbackTimer(fallbackMs);
+        return;
+      }
+
+      let fallbackStarted = false;
+      function fallbackOnce() {
+        if (fallbackStarted || didAdvance || myToken !== comicRunToken) return;
+        fallbackStarted = true;
+        runFallbackTimer(fallbackMs);
+      }
+
+      audio.onloadedmetadata = function () {
+        if (didAdvance || myToken !== comicRunToken) return;
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          const durMs = Math.ceil(audio.duration * 1000);
+          animateComicProgress(startPct, endPct, durMs);
+          if (comicTimer !== null) clearTimeout(comicTimer);
+          comicTimer = setTimeout(advancePanel, durMs + 1200);
+        }
+      };
+
+      audio.onended = function () {
+        if (didAdvance || myToken !== comicRunToken) return;
+        const fillEl = document.getElementById("comic-progress-fill");
+        if (fillEl) {
+          fillEl.style.transition = "width 200ms linear";
+          fillEl.style.width = endPct + "%";
+        }
+        if (comicTimer !== null) clearTimeout(comicTimer);
+        comicTimer = setTimeout(advancePanel, 350);
+      };
+
+      audio.onerror = function () {
+        fallbackOnce();
+      };
+
+      /* 메타데이터 도착 전 초기 진행 바 안전 표시 */
+      animateComicProgress(startPct, endPct, fallbackMs);
+      audio.play().catch(function () {
+        fallbackOnce();
+      });
+    }
+
+    if (globalSoundBtn) {
+      updateGlobalSoundButton();
+      globalSoundBtn.addEventListener("click", function () {
+        state.soundEnabled = !state.soundEnabled;
+        updateGlobalSoundButton();
+        if (!state.soundEnabled) {
+          stopCurrentAudio();
+        }
+        if (state.screen === "flow" && state.activeStep === "comic") {
+          const val = APP_CONTENT.values[state.activeValueIdx];
+          const steps = getStepsForValue(val);
+          const stepIdx = steps.indexOf("comic");
+          startComicPanelPlayback(val, steps, stepIdx, false);
+        } else if (state.screen === "comics" && state.galleryComicIdx !== null) {
+          const val = APP_CONTENT.values[state.galleryComicIdx];
+          startComicPanelPlayback(val, [], 0, true);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* 가치별 활성 단계 계산: 만화 → 설명 → 미션 → 약속 → 배지 (빈 만화·미션 자동 건너뜀) */
+    function hasComicContent(val) {
+      return Boolean(
+        val.comic &&
+        (val.comic.imageUrl || (Array.isArray(val.comic.panels) && val.comic.panels.length > 0))
+      );
+    }
+
+    function hasMissionContent(val) {
+      return Boolean(
+        val.mission &&
+        val.mission.question &&
+        Array.isArray(val.mission.choices) &&
+        val.mission.choices.length > 0
+      );
+    }
+
+    function getStepsForValue(val) {
+      const steps = [];
+      if (hasComicContent(val)) steps.push("comic");
+      steps.push("explain");
+      if (hasMissionContent(val)) steps.push("mission");
+      steps.push("pledge");
+      steps.push("badge");
+      return steps;
+    }
+
+    const STEP_LABELS = {
+      comic: "4컷 만화",
+      explain: "설명",
+      mission: "상황 미션",
+      pledge: "약속 체크",
+      badge: "배지"
+    };
+
+    function getKoreanToday() {
+      const now = new Date();
+      return now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일";
+    }
+
+    function getPledgeText(item) {
+      return typeof item === "string" ? item : item.text;
+    }
+
+    function getPledgeSource(item) {
+      return typeof item === "string" ? "" : (item.source || "");
+    }
+
+    /* 공통 컴포넌트 HTML 빌더 */
+    function renderEmblemHtml(small) {
+      const emb = APP_CONTENT.emblem;
+      const cls = (small ? "emblem-slot emblem-slot--sm" : "emblem-slot") + (emb.imageUrl ? " has-image" : "");
+      const inner = emb.imageUrl
+        ? '<img src="' + escapeHtml(emb.imageUrl) + '" alt="' + escapeHtml(APP_CONTENT.schoolName + " 교표") + '" />'
+        : "<span>" + escapeHtml(emb.label) + "</span>";
+      const credit = (emb.imageUrl && emb.isAiGenerated)
+        ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>"
+        : "";
+      return '<div class="emblem-box"><div class="' + cls + '">' + inner + "</div>" + credit + "</div>";
+    }
+
+    function renderCharmHtml(val, earned, extraClass, showCredit) {
+      const styleVars =
+        "--charm-light:" + val.theme.light +
+        ";--charm-main:" + val.theme.main +
+        ";--charm-shadow:" + val.theme.shadow +
+        ";--charm-inner:" + val.theme.inner + ";";
+      const checkHtml = earned ? '<span class="charm-check" aria-label="획득 완료">✓</span>' : "";
+      const bodyHtml = val.badgeImage
+        ? '<div class="charm-img-body">' +
+            '<img src="' + escapeHtml(val.badgeImage) + '" alt="' + escapeHtml(val.badgeName) + '" />' +
+            checkHtml +
+          "</div>"
+        : '<div class="charm-body">' +
+            '<div class="charm-inner-slot"><span>' + escapeHtml(val.badgeName) + "</span></div>" +
+            checkHtml +
+          "</div>";
+      const creditHtml = (showCredit && val.badgeImage && val.badgeImageIsAi)
+        ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>"
+        : "";
+      return (
+        '<div class="charm-wrap ' + (earned ? "is-earned" : "is-unearned") + " " + (extraClass || "") + '" style="' + styleVars + '">' +
+          '<div class="charm-ring" aria-hidden="true"></div>' +
+          bodyHtml +
+          creditHtml +
+        "</div>"
+      );
+    }
+
+    function renderMiniTrayHtml(currentIdx) {
+      const items = APP_CONTENT.values.map(function (v, idx) {
+        const earned = state.earnedBadges.has(v.id);
+        const isCurrent = idx === currentIdx;
+        const styleVars =
+          "--charm-light:" + v.theme.light +
+          ";--charm-main:" + v.theme.main +
+          ";--charm-shadow:" + v.theme.shadow +
+          ";--charm-ink:" + v.theme.ink + ";";
+        const dotContent = v.badgeImage
+          ? '<img src="' + escapeHtml(v.badgeImage) + '" alt="" />'
+          : (earned ? "✓" : String(v.order));
+        const dotCls = "mini-charm-dot" + (v.badgeImage ? " has-image" : "");
+        return (
+          '<div class="mini-charm ' + (earned ? "is-earned" : "is-unearned") + (isCurrent ? " is-current" : "") + '" style="' + styleVars + '" title="' + escapeHtml(v.badgeName + (earned ? " (획득)" : " (미획득)")) + '">' +
+            '<span class="' + dotCls + '">' + dotContent + "</span>" +
+            "<span>" + escapeHtml(v.name) + "</span>" +
+          "</div>"
+        );
+      }).join("");
+      return '<div class="mini-tray" aria-label="모은 배지 현황">' + items + "</div>";
+    }
+
+    function renderAudioButtonHtml(audioUrl, isAi) {
+      if (!audioUrl) return "";
+      const credit = isAi ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>" : "";
+      return (
+        '<div class="audio-block">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-play-audio="' + escapeHtml(audioUrl) + '">🔊 목소리 듣기</button>' +
+          credit +
+        "</div>"
+      );
+    }
+
+    /* =========================================================================
+       화면 렌더링 함수
+       ========================================================================= */
+    function render() {
+      stopCurrentAudio();
+      stopComicTimer();
+      if (state.screen === "start") {
+        renderStartScreen();
+      } else if (state.screen === "hub") {
+        renderHubScreen();
+      } else if (state.screen === "flow") {
+        renderFlowScreen();
+      } else if (state.screen === "certificate") {
+        renderCertificateScreen();
+      } else if (state.screen === "stickers") {
+        renderStickerScreen();
+      } else if (state.screen === "comics") {
+        renderComicGalleryScreen();
+      }
+    }
+
+    /* 1. 시작 화면 */
+    function renderStartScreen() {
+      const hasAiBadgeImages = APP_CONTENT.values.some(function (v) {
+        return Boolean(v.badgeImage && v.badgeImageIsAi);
+      });
+
+      const previewCharms = APP_CONTENT.values.map(function (v) {
+        return (
+          '<div class="start-preview-item">' +
+            renderCharmHtml(v, state.earnedBadges.has(v.id), "", false) +
+          "</div>"
+        );
+      }).join("");
+
+      stageEl.innerHTML =
+        '<section class="screen">' +
+          '<p class="start-top-notice">' + escapeHtml(APP_CONTENT.guidelineNotice) + "</p>" +
+          '<div class="start-hero">' +
+            '<div class="clay-card start-card">' +
+              '<div class="start-school-row">' +
+                renderEmblemHtml(false) +
+                '<span class="start-school-name">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+              "</div>" +
+              '<div class="start-title-group">' +
+                '<h1 class="start-title">' + escapeHtml(APP_CONTENT.pledgeTitle) + "</h1>" +
+                '<p class="start-subtitle">' + escapeHtml(APP_CONTENT.workshopName) + "</p>" +
+              "</div>" +
+              '<div style="display:flex;flex-direction:column;align-items:center;">' +
+                '<div class="start-preview-row" aria-label="5대 핵심 가치 배지 미리보기">' +
+                  previewCharms +
+                "</div>" +
+                (hasAiBadgeImages ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>" : "") +
+              "</div>" +
+              '<div class="start-cta-wrap">' +
+                '<button type="button" class="btn btn-primary" id="btn-enter-hub">공방 들어가기</button>' +
+                '<span class="start-cta-hint">5가지 키링 배지를 모아 나만의 다짐서를 완성해요</span>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="start-bottom-bar">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-open-comics">만화 모아보기</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-open-stickers">스티커 인쇄</button>' +
+          "</div>" +
+        "</section>";
+
+      document.getElementById("btn-enter-hub").addEventListener("click", function () {
+        state.screen = "hub";
+        render();
+      });
+
+      document.getElementById("btn-open-comics").addEventListener("click", function () {
+        state.galleryComicIdx = null;
+        state.activeComicPanelIdx = 0;
+        state.screen = "comics";
+        render();
+      });
+
+      document.getElementById("btn-open-stickers").addEventListener("click", function () {
+        state.screen = "stickers";
+        render();
+      });
+    }
+
+    /* 2. 공방 메인 화면 (5대 가치 작업대) */
+    function renderHubScreen() {
+      const earnedCount = state.earnedBadges.size;
+      const allEarned = earnedCount === APP_CONTENT.values.length;
+      const hasAiBadgeImages = APP_CONTENT.values.some(function (v) {
+        return Boolean(v.badgeImage && v.badgeImageIsAi);
+      });
+
+      const hangingCharms = APP_CONTENT.values.map(function (v, idx) {
+        const earned = state.earnedBadges.has(v.id);
+        return (
+          '<button type="button" class="hub-charm-btn" data-open-value="' + idx + '" aria-label="' + escapeHtml(v.name + (earned ? " 다시 보기" : " 시작하기")) + '">' +
+            renderCharmHtml(v, earned, "", false) +
+          "</button>"
+        );
+      }).join("");
+
+      const valueCards = APP_CONTENT.values.map(function (v, idx) {
+        const earned = state.earnedBadges.has(v.id);
+        const statusText = earned ? "✓ 배지 획득" : "시작하기";
+        return (
+          '<button type="button" class="value-card ' + (earned ? "is-earned" : "") + '" style="--card-tint:' + v.theme.tint + ';" data-open-value="' + idx + '">' +
+            '<span class="value-card-num" style="color:' + v.theme.ink + ';">0' + v.order + "</span>" +
+            '<span class="value-card-title">' + escapeHtml(v.name) + "</span>" +
+            '<span class="value-card-status">' + statusText + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      stageEl.innerHTML =
+        '<section class="screen">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left">' +
+              renderEmblemHtml(true) +
+              '<span class="topbar-brand">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+              '<span class="topbar-sep" aria-hidden="true">·</span>' +
+              '<span class="topbar-sub">' + escapeHtml(APP_CONTENT.workshopName) + "</span>" +
+            "</div>" +
+            '<div class="topbar-right">' +
+              '<span class="progress-text">모은 배지 ' + earnedCount + " / " + APP_CONTENT.values.length + "</span>" +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-go-start">처음으로</button>' +
+            "</div>" +
+          "</header>" +
+          '<div class="hub-bench">' +
+            '<div class="clay-card keyring-showcase">' +
+              '<div class="keyring-bar" aria-hidden="true"></div>' +
+              '<div class="keyring-charms-row">' + hangingCharms + "</div>" +
+              (hasAiBadgeImages ? '<div class="ai-credit" style="margin-top:-4px;">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>" : "") +
+            "</div>" +
+            '<div class="hub-value-grid">' + valueCards + "</div>" +
+          "</div>" +
+          '<footer class="hub-footer">' +
+            '<p class="hub-guide-text">' +
+              (allEarned
+                ? "키링 배지 5개를 모두 모았어요! 이제 다짐서를 만들어 볼까요?"
+                : "가치를 하나 골라 약속을 확인하고 키링 배지를 모아 보세요.") +
+            "</p>" +
+            '<button type="button" class="btn btn-primary" id="btn-go-cert" ' + (allEarned ? "" : "disabled") + ">" +
+              (allEarned ? "다짐서 만들기" : "다짐서 만들기 (" + earnedCount + "/5)") +
+            "</button>" +
+          "</footer>" +
+        "</section>";
+
+      document.getElementById("btn-go-start").addEventListener("click", function () {
+        state.screen = "start";
+        render();
+      });
+
+      document.getElementById("btn-go-cert").addEventListener("click", function () {
+        if (!allEarned) return;
+        state.screen = "certificate";
+        render();
+      });
+
+      stageEl.querySelectorAll("[data-open-value]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = Number(btn.getAttribute("data-open-value"));
+          openValueFlow(idx);
+        });
+      });
+    }
+
+    function openValueFlow(idx) {
+      const val = APP_CONTENT.values[idx];
+      const steps = getStepsForValue(val);
+      state.activeValueIdx = idx;
+      state.activeStep = steps[0]; // 만화·미션이 비어 있으면 자동으로 'explain'부터 시작!
+      state.activeComicPanelIdx = 0;
+      state.screen = "flow";
+      render();
+    }
+
+    /* 3. 가치별 단계 화면 (만화 → 설명 → 미션 → 약속 → 배지) */
+    function renderFlowScreen() {
+      const val = APP_CONTENT.values[state.activeValueIdx];
+      const steps = getStepsForValue(val);
+      const stepIdx = steps.indexOf(state.activeStep);
+
+      const breadcrumbHtml = steps.map(function (st, idx) {
+        const cls = idx === stepIdx ? "is-active" : (idx < stepIdx ? "is-done" : "");
+        const sep = idx < steps.length - 1 ? '<span aria-hidden="true">›</span>' : "";
+        return '<span class="flow-step-item ' + cls + '">' + escapeHtml(STEP_LABELS[st]) + "</span>" + sep;
+      }).join("");
+
+      let bodyHtml = "";
+      let footerLeftHtml = '<button type="button" class="btn btn-secondary" id="btn-step-prev">이전</button>';
+      let footerRightHtml = "";
+      let hideFooter = false;
+
+      /* Step 1: 4컷 만화 (한 컷씩 크게, 6초 자동 진행 · 건너뛰기 불가 · 진행 바만 표시) */
+      if (state.activeStep === "comic") {
+        const panels = Array.isArray(val.comic.panels) ? val.comic.panels : [];
+        const creditText = val.comic.creditText || "그림: 생성형 AI로 제작";
+        const comicCredit = val.comic.isAiGenerated
+          ? '<div class="ai-credit">' + escapeHtml(creditText) + "</div>"
+          : "";
+
+        if (panels.length > 0) {
+          const panelIdx = Math.min(state.activeComicPanelIdx, panels.length - 1);
+          const panel = panels[panelIdx];
+          const alignCls = "comic-bubble--" + (panel.bubbleAlign || "center");
+          const bubbleHtml = panel.dialogue
+            ? '<div class="comic-bubble ' + alignCls + '" id="comic-bubble">' +
+                (panel.speaker ? '<span class="comic-bubble-speaker">' + escapeHtml(panel.speaker) + "</span>" : "") +
+                '<span class="comic-bubble-text">' + escapeHtml(panel.dialogue) + "</span>" +
+              "</div>"
+            : "";
+
+          bodyHtml =
+            '<div class="clay-card flow-card flow-card--comic">' +
+              '<div class="comic-progress-track" role="progressbar" aria-label="만화 진행률" aria-valuemin="0" aria-valuemax="100">' +
+                '<div class="comic-progress-fill" id="comic-progress-fill"></div>' +
+              "</div>" +
+              '<div class="comic-stage-wrap">' +
+                '<div class="comic-frame-slot">' +
+                  '<div class="comic-stage-frame" id="comic-stage-frame">' +
+                    '<img class="comic-stage-img" id="comic-stage-img" src="' + escapeHtml(panel.imageUrl) + '" alt="' + escapeHtml(val.name + " 만화") + '" />' +
+                    bubbleHtml +
+                  "</div>" +
+                "</div>" +
+                comicCredit +
+              "</div>" +
+            "</div>";
+
+          hideFooter = true;
+        } else if (val.comic.imageUrl) {
+          bodyHtml =
+            '<div class="clay-card flow-card flow-card--comic">' +
+              '<div class="comic-single-wrap">' +
+                '<img src="' + escapeHtml(val.comic.imageUrl) + '" alt="' + escapeHtml(val.comic.title || val.name + " 4컷 만화") + '" />' +
+                comicCredit +
+              "</div>" +
+            "</div>";
+          const nextStep = steps[stepIdx + 1];
+          footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next">다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
+        }
+      }
+
+      /* Step 2: 핵심 가치 설명 */
+      else if (state.activeStep === "explain") {
+        const earned = state.earnedBadges.has(val.id);
+        const explainMediaHtml = val.explain.imageUrl
+          ? '<img class="explain-media-img" src="' + escapeHtml(val.explain.imageUrl) + '" alt="' + escapeHtml(val.name + " 설명 그림") + '" />' +
+            (val.explain.isAiGenerated ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>" : "")
+          : renderCharmHtml(val, earned, "", true);
+
+        bodyHtml =
+          '<div class="clay-card flow-card">' +
+            '<div class="explain-grid">' +
+              '<div class="explain-text-col">' +
+                '<span class="step-kicker">핵심 가치 0' + val.order + " · 설명</span>" +
+                '<h2 class="step-title">' + escapeHtml(val.name) + "</h2>" +
+                '<div class="clay-soft-panel explain-box">' + escapeHtml(val.explain.body) + "</div>" +
+                renderAudioButtonHtml(val.explain.audioUrl, val.explain.isAiGenerated) +
+              "</div>" +
+              '<div class="explain-visual-col">' +
+                explainMediaHtml +
+                '<p class="explain-visual-caption">' +
+                  (earned ? escapeHtml(val.badgeName) + "를 이미 모았어요!" : "약속을 지키면 " + escapeHtml(val.badgeName) + "를 얻어요") +
+                "</p>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+
+        const nextStep = steps[stepIdx + 1];
+        footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next">다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
+      }
+
+      /* Step 3: 상황 미션 (추후 내용이 채워지면 자동 활성화) */
+      else if (state.activeStep === "mission") {
+        const mState = state.missionState[val.id];
+        const choicesHtml = val.mission.choices.map(function (c, i) {
+          let cls = "";
+          if (mState.selectedIdx === i) {
+            cls = c.isCorrect ? "is-correct" : "is-wrong";
+          }
+          return '<button type="button" class="mission-choice-btn ' + cls + '" data-mission-choice="' + i + '">' + escapeHtml(c.text) + "</button>";
+        }).join("");
+
+        const selectedChoice = mState.selectedIdx >= 0 ? val.mission.choices[mState.selectedIdx] : null;
+        const missionImgHtml = val.mission.imageUrl
+          ? '<div style="text-align:center;"><img class="explain-media-img" style="max-height:22cqh;" src="' + escapeHtml(val.mission.imageUrl) + '" alt="상황 미션 그림" />' +
+            (val.mission.isAiGenerated ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>" : "") + "</div>"
+          : "";
+
+        bodyHtml =
+          '<div class="clay-card flow-card">' +
+            '<div class="mission-wrap">' +
+              '<span class="step-kicker">핵심 가치 0' + val.order + " · 상황 미션</span>" +
+              '<h2 class="mission-question">' + escapeHtml(val.mission.question) + "</h2>" +
+              missionImgHtml +
+              renderAudioButtonHtml(val.mission.audioUrl, val.mission.isAiGenerated) +
+              '<div class="mission-choices">' + choicesHtml + "</div>" +
+              '<p class="mission-feedback">' + (selectedChoice ? escapeHtml(selectedChoice.feedback || (selectedChoice.isCorrect ? "잘 골랐어요!" : "다시 생각해 볼까요?")) : "알맞은 행동을 골라 보세요.") + "</p>" +
+            "</div>" +
+          "</div>";
+
+        const nextStep = steps[stepIdx + 1];
+        footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next" ' + (mState.passed ? "" : "disabled") + '>다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
+      }
+
+      /* Step 4: 약속 체크 (가치당 3개 + 약속 아래 작은 회색 출처) */
+      else if (state.activeStep === "pledge") {
+        const checks = state.checkedPledges[val.id];
+        const doneCount = checks.filter(Boolean).length;
+        const allChecked = doneCount === val.pledges.length;
+
+        const itemsHtml = val.pledges.map(function (pledgeItem, i) {
+          const isChecked = checks[i];
+          const pText = getPledgeText(pledgeItem);
+          const pSource = getPledgeSource(pledgeItem);
+          return (
+            '<button type="button" class="pledge-item-btn ' + (isChecked ? "is-checked" : "") + '" style="--value-tint:' + val.theme.tint + ';--value-inner:' + val.theme.inner + ';" data-toggle-pledge="' + i + '" aria-pressed="' + (isChecked ? "true" : "false") + '">' +
+              '<span class="pledge-checkbox" aria-hidden="true">✓</span>' +
+              '<div class="pledge-text-wrap">' +
+                '<span class="pledge-num-label">약속 ' + (i + 1) + "</span>" +
+                '<span class="pledge-text">' + escapeHtml(pText) + "</span>" +
+                (pSource ? '<span class="pledge-source">' + escapeHtml(pSource) + "</span>" : "") +
+              "</div>" +
+              '<span class="pledge-state-label">' + (isChecked ? "약속했어요" : "눌러서 체크") + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        bodyHtml =
+          '<div class="clay-card flow-card">' +
+            '<div class="pledge-header-row">' +
+              '<div>' +
+                '<span class="step-kicker">핵심 가치 0' + val.order + " · " + escapeHtml(val.name) + "</span>" +
+                '<h2 class="step-title" style="font-size:clamp(24px,2.8cqw,38px);">약속 3가지를 하나씩 체크해요</h2>' +
+              "</div>" +
+              '<span class="pledge-count">약속 ' + val.pledges.length + "개 중 " + doneCount + "개 완료</span>" +
+            "</div>" +
+            '<div class="pledge-list">' + itemsHtml + "</div>" +
+          "</div>";
+
+        footerRightHtml =
+          '<button type="button" class="btn btn-primary" id="btn-step-next" ' + (allChecked ? "" : "disabled") + ">" +
+            (allChecked ? "키링 배지 받기" : "약속 3개를 모두 체크해 주세요") +
+          "</button>";
+      }
+
+      /* Step 5: 배지 획득 연출 (말랑 톡! 키링 고리에 걸리기 + 별가루) */
+      else if (state.activeStep === "badge") {
+        const earnedCount = state.earnedBadges.size;
+        const allEarned = earnedCount === APP_CONTENT.values.length;
+        const nextUnearnedIdx = APP_CONTENT.values.findIndex(function (v) {
+          return !state.earnedBadges.has(v.id);
+        });
+
+        const starColors = ["#FFB830", "#38B6FF", "#2ED497", "#FF6B9D", "#9B7BFF", "#FFFFFF"];
+        let starsHtml = "";
+        for (let i = 0; i < 24; i++) {
+          const angle = (Math.PI * 2 * i) / 24 + (i % 3) * 0.14;
+          const dist = 110 + (i % 4) * 55;
+          const tx = Math.round(Math.cos(angle) * dist) + "px";
+          const ty = Math.round(Math.sin(angle) * dist) + "px";
+          const rot = ((i % 2 === 0 ? 1 : -1) * (90 + i * 15)) + "deg";
+          const sz = (10 + (i % 3) * 5) + "px";
+          const dur = (850 + (i % 4) * 160) + "ms";
+          const delay = (80 + (i % 5) * 45) + "ms";
+          const shape = i % 2 === 0 ? "star-particle--star" : "star-particle--dot";
+          starsHtml +=
+            '<span class="star-particle ' + shape + '" style="--tx:' + tx + ';--ty:' + ty + ';--rot:' + rot + ';--sz:' + sz + ';--dur:' + dur + ';--delay:' + delay + ';--col:' + starColors[i % starColors.length] + ';"></span>';
+        }
+
+        bodyHtml =
+          '<div class="clay-card flow-card" style="position:relative;overflow:hidden;">' +
+            '<div class="stardust-layer" aria-hidden="true">' + starsHtml + "</div>" +
+            '<div class="celebration-stage">' +
+              '<div class="keyring-hook-assembly">' +
+                '<div class="big-keyring-hoop" aria-hidden="true"></div>' +
+                renderCharmHtml(val, true, "celebration-charm", true) +
+              "</div>" +
+              '<h2 class="celebration-title">' + escapeHtml(val.badgeName) + "를 얻었어요!</h2>" +
+              '<p class="celebration-sub">말랑 점토 참이 키링 고리에 달랑 걸렸어요 (모은 배지 ' + earnedCount + " / " + APP_CONTENT.values.length + ")</p>" +
+            "</div>" +
+          "</div>";
+
+        footerLeftHtml = '<button type="button" class="btn btn-secondary" id="btn-back-hub-bottom">공방 메인으로</button>';
+        if (allEarned) {
+          footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-badge-cert">다짐서 만들러 가기</button>';
+        } else if (nextUnearnedIdx >= 0) {
+          footerRightHtml =
+            '<button type="button" class="btn btn-primary" id="btn-badge-next-val" data-next-idx="' + nextUnearnedIdx + '">다음 가치: ' +
+              escapeHtml(APP_CONTENT.values[nextUnearnedIdx].name) +
+            "</button>";
+        } else {
+          footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-badge-hub">공방 메인으로</button>';
+        }
+      }
+
+      const flowThemeStyle =
+        "--flow-accent:" + val.theme.main +
+        ";--flow-accent-light:" + val.theme.light +
+        ";--flow-accent-dark:" + (val.theme.dark || val.theme.main) +
+        ";--flow-accent-ink:" + val.theme.ink +
+        ";--flow-btn-ink:" + (val.theme.btnInk || "#ffffff") +
+        ";--flow-accent-shadow:" + val.theme.shadow +
+        ";--flow-tint:" + val.theme.tint +
+        ";--flow-inner:" + val.theme.inner + ";";
+
+      stageEl.innerHTML =
+        '<section class="screen is-value-flow" style="' + flowThemeStyle + '">' +
+          '<header class="flow-header">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-top-hub">← 공방 메인</button>' +
+              '<nav class="flow-breadcrumb" aria-label="단계 안내">' + breadcrumbHtml + "</nav>" +
+            "</div>" +
+            renderMiniTrayHtml(state.activeValueIdx) +
+          "</header>" +
+          '<div class="flow-body">' + bodyHtml + "</div>" +
+          (hideFooter
+            ? ""
+            : '<footer class="flow-footer">' + footerLeftHtml + footerRightHtml + "</footer>") +
+        "</section>";
+
+      /* 4컷 만화 자동 재생 (소리 켜짐: 음성 종료 시 다음 컷 / 소리 꺼짐: 6초 뒤 다음 컷) */
+      if (state.activeStep === "comic" && Array.isArray(val.comic.panels) && val.comic.panels.length > 0) {
+        /* 다음 컷 그림·음성 미리 불러오기 */
+        val.comic.panels.forEach(function (p) {
+          if (p.imageUrl) {
+            const preloadImg = new Image();
+            preloadImg.src = p.imageUrl;
+          }
+          if (p.audioUrl) {
+            const preloadAudio = new Audio();
+            preloadAudio.preload = "auto";
+            preloadAudio.src = p.audioUrl;
+          }
+        });
+        startComicPanelPlayback(val, steps, stepIdx);
+      }
+
+      /* 이벤트 연결 */
+      document.getElementById("btn-top-hub").addEventListener("click", function () {
+        state.screen = "hub";
+        render();
+      });
+
+      const playAudioBtn = stageEl.querySelector("[data-play-audio]");
+      if (playAudioBtn) {
+        playAudioBtn.addEventListener("click", function () {
+          playAudio(playAudioBtn.getAttribute("data-play-audio"));
+        });
+      }
+
+      const prevBtn = document.getElementById("btn-step-prev");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          if (stepIdx > 0) {
+            state.activeStep = steps[stepIdx - 1];
+            if (state.activeStep === "comic") {
+              state.activeComicPanelIdx = 0;
+            }
+            render();
+          } else {
+            state.screen = "hub";
+            render();
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById("btn-step-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          const nextStep = steps[stepIdx + 1];
+          if (nextStep === "badge") {
+            state.earnedBadges.add(val.id);
+          }
+          if (nextStep) {
+            state.activeStep = nextStep;
+            render();
+          }
+        });
+      }
+
+      stageEl.querySelectorAll("[data-mission-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const cIdx = Number(btn.getAttribute("data-mission-choice"));
+          const choice = val.mission.choices[cIdx];
+          state.missionState[val.id] = {
+            selectedIdx: cIdx,
+            passed: Boolean(choice && choice.isCorrect)
+          };
+          render();
+        });
+      });
+
+      stageEl.querySelectorAll("[data-toggle-pledge]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const pIdx = Number(btn.getAttribute("data-toggle-pledge"));
+          state.checkedPledges[val.id][pIdx] = !state.checkedPledges[val.id][pIdx];
+          render();
+        });
+      });
+
+      const backHubBottom = document.getElementById("btn-back-hub-bottom");
+      if (backHubBottom) {
+        backHubBottom.addEventListener("click", function () {
+          state.screen = "hub";
+          render();
+        });
+      }
+
+      const badgeCertBtn = document.getElementById("btn-badge-cert");
+      if (badgeCertBtn) {
+        badgeCertBtn.addEventListener("click", function () {
+          state.screen = "certificate";
+          render();
+        });
+      }
+
+      const badgeNextValBtn = document.getElementById("btn-badge-next-val");
+      if (badgeNextValBtn) {
+        badgeNextValBtn.addEventListener("click", function () {
+          openValueFlow(Number(badgeNextValBtn.getAttribute("data-next-idx")));
+        });
+      }
+
+      const badgeHubBtn = document.getElementById("btn-badge-hub");
+      if (badgeHubBtn) {
+        badgeHubBtn.addEventListener("click", function () {
+          state.screen = "hub";
+          render();
+        });
+      }
+    }
+
+    /* 4. 다짐서 화면 (가로 상장형 · 5가치 점토 보드 + 서명 + PNG 저장 · 출처 없이 약속 15개) */
+    function renderCertificateScreen() {
+      const todayStr = getKoreanToday();
+
+      const badgesStripHtml = APP_CONTENT.values.map(function (v) {
+        const styleVars =
+          "--charm-light:" + v.theme.light +
+          ";--charm-main:" + v.theme.main +
+          ";--charm-shadow:" + v.theme.shadow + ";";
+        if (v.badgeImage) {
+          return '<img class="cert-mini-badge-img" style="' + styleVars + '" src="' + escapeHtml(v.badgeImage) + '" alt="' + escapeHtml(v.badgeName) + '" title="' + escapeHtml(v.badgeName) + '" />';
+        }
+        return (
+          '<div class="cert-mini-badge" style="' + styleVars + '" title="' + escapeHtml(v.badgeName) + '">' +
+            '<div class="cert-mini-badge-inner"><span>' + escapeHtml(v.name) + "</span></div>" +
+          "</div>"
+        );
+      }).join("");
+
+      const columnsHtml = APP_CONTENT.values.map(function (v) {
+        const listItems = v.pledges.map(function (p, i) {
+          return '<li><span class="idx">' + (i + 1) + ".</span><span>" + escapeHtml(getPledgeText(p)) + "</span></li>";
+        }).join("");
+        return (
+          '<div class="cert-val-col" style="--col-bg:' + v.theme.tint + ';--col-ink:' + v.theme.ink + ';">' +
+            '<div class="cert-val-head">' + escapeHtml(v.order + ". " + v.name) + "</div>" +
+            '<ol class="cert-val-list">' + listItems + "</ol>" +
+          "</div>"
+        );
+      }).join("");
+
+      const hasAiBadgeImages = APP_CONTENT.values.some(function (v) {
+        return Boolean(v.badgeImage && v.badgeImageIsAi);
+      });
+
+      stageEl.innerHTML =
+        '<section class="screen cert-screen">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-cert-hub">← 공방 메인</button>' +
+              '<span class="topbar-brand">나만의 다짐서 완성하기</span>' +
+            "</div>" +
+            '<div class="topbar-right">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-download-png" style="font-size:clamp(14px,1.5cqw,19px);padding:clamp(8px,1cqh,12px) clamp(18px,2.2cqw,28px);">PNG로 내려받기</button>' +
+            "</div>" +
+          "</header>" +
+          '<div class="cert-board">' +
+            '<div class="cert-header">' +
+              '<div class="cert-header-top">' +
+                '<div class="cert-school-lockup">' +
+                  renderEmblemHtml(true) +
+                  '<span class="cert-school-name">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+                "</div>" +
+                '<div class="cert-title-center">' +
+                  '<h1 class="cert-title">' + escapeHtml(APP_CONTENT.certificate.title) + "</h1>" +
+                "</div>" +
+                '<div class="cert-badges-wrap">' +
+                  '<div class="cert-badges-strip" aria-label="모은 배지 5개">' + badgesStripHtml + "</div>" +
+                  (hasAiBadgeImages ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>" : "") +
+                "</div>" +
+              "</div>" +
+              '<p class="cert-statement">' + escapeHtml(APP_CONTENT.certificate.statement) + "</p>" +
+            "</div>" +
+            '<div class="cert-values-grid">' + columnsHtml + "</div>" +
+            '<div class="cert-footer">' +
+              '<div class="cert-meta-box">' +
+                '<span class="cert-field-label">다짐한 날짜</span>' +
+                '<span class="cert-date-value">' + escapeHtml(todayStr) + "</span>" +
+              "</div>" +
+              '<div class="cert-meta-box">' +
+                '<label class="cert-field-label" for="student-name-input">이름</label>' +
+                '<input type="text" id="student-name-input" class="cert-name-input" maxlength="20" placeholder="이름을 써 주세요" autocomplete="off" value="' + escapeHtml(state.studentName) + '" />' +
+              "</div>" +
+              '<div class="sig-box">' +
+                '<div class="sig-top-row">' +
+                  '<span class="cert-field-label">서명 (손가락이나 펜으로 그려요)</span>' +
+                  '<button type="button" class="sig-clear-btn" id="btn-clear-sig">다시 쓰기</button>' +
+                "</div>" +
+                '<div class="sig-canvas-wrap">' +
+                  '<span class="sig-placeholder" id="sig-placeholder">' + (state.signatureStrokes.length > 0 ? "" : "여기에 서명해요") + "</span>" +
+                  '<canvas id="sig-canvas" class="sig-canvas"></canvas>' +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</section>";
+
+      document.getElementById("btn-cert-hub").addEventListener("click", function () {
+        state.screen = "hub";
+        render();
+      });
+
+      const nameInput = document.getElementById("student-name-input");
+      nameInput.addEventListener("input", function (e) {
+        state.studentName = e.target.value;
+      });
+
+      initSignaturePad();
+
+      document.getElementById("btn-download-png").addEventListener("click", function () {
+        const trimmedName = state.studentName.trim();
+        if (!trimmedName) {
+          showToast("먼저 이름을 써 주세요!");
+          nameInput.focus();
+          return;
+        }
+        if (state.signatureStrokes.length === 0) {
+          showToast("서명 칸에 직접 서명을 그려 주세요!");
+          return;
+        }
+        exportCertificatePng(trimmedName, todayStr);
+      });
+    }
+
+    /* 서명 패드 초기화 (마우스·터치·펜 통합 Pointer Events) */
+    function initSignaturePad() {
+      const canvas = document.getElementById("sig-canvas");
+      const placeholder = document.getElementById("sig-placeholder");
+      const clearBtn = document.getElementById("btn-clear-sig");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      let activeStroke = null;
+
+      function resizeAndRedraw() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStrokes(ctx, rect.width, rect.height, 2.8);
+      }
+
+      function redrawStrokes(targetCtx, w, h, lineWidth) {
+        targetCtx.clearRect(0, 0, w, h);
+        targetCtx.strokeStyle = "#2a243d";
+        targetCtx.lineWidth = lineWidth;
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
+
+        state.signatureStrokes.forEach(function (stroke) {
+          if (stroke.length === 0) return;
+          targetCtx.beginPath();
+          if (stroke.length === 1) {
+            targetCtx.arc(stroke[0].x * w, stroke[0].y * h, lineWidth / 2, 0, Math.PI * 2);
+            targetCtx.fillStyle = "#2a243d";
+            targetCtx.fill();
+          } else {
+            targetCtx.moveTo(stroke[0].x * w, stroke[0].y * h);
+            for (let i = 1; i < stroke.length; i++) {
+              targetCtx.lineTo(stroke[i].x * w, stroke[i].y * h);
+            }
+            targetCtx.stroke();
+          }
+        });
+      }
+
+      function getNormPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+        };
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        activeStroke = [getNormPos(e)];
+        state.signatureStrokes.push(activeStroke);
+        placeholder.textContent = "";
+        const rect = canvas.getBoundingClientRect();
+        redrawStrokes(ctx, rect.width, rect.height, 2.8);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (!drawing || !activeStroke) return;
+        e.preventDefault();
+        activeStroke.push(getNormPos(e));
+        const rect = canvas.getBoundingClientRect();
+        redrawStrokes(ctx, rect.width, rect.height, 2.8);
+      });
+
+      function endStroke(e) {
+        if (!drawing) return;
+        drawing = false;
+        activeStroke = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      canvas.addEventListener("pointerup", endStroke);
+      canvas.addEventListener("pointercancel", endStroke);
+
+      clearBtn.addEventListener("click", function () {
+        state.signatureStrokes = [];
+        placeholder.textContent = "여기에 서명해요";
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+      });
+
+      requestAnimationFrame(resizeAndRedraw);
+      window.onresize = function () {
+        if (state.screen === "certificate") {
+          resizeAndRedraw();
+        }
+      };
+    }
+
+    /* =========================================================================
+       고해상도 16:10 (1600×1000) 가로 상장형 다짐서 PNG 생성 & 다운로드
+       ========================================================================= */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const chars = Array.from(String(text));
+      let line = "";
+      const lines = [];
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+          lines.push(line);
+          line = chars[i];
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+      const limited = maxLines ? lines.slice(0, maxLines) : lines;
+      limited.forEach(function (ln, idx) {
+        ctx.fillText(ln, x, y + idx * lineHeight);
+      });
+      return limited.length * lineHeight;
+    }
+
+    function loadImageSafe(url) {
+      return new Promise(function (resolve) {
+        if (!url) { resolve(null); return; }
+        const img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = url;
+      });
+    }
+
+    function drawCertificateToCanvas(studentName, dateStr, emblemImg, badgeImgs) {
+      const W = 1600;
+      const H = 1000;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const titleFont = "'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+      const bodyFont = "'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+      /* 1. 파스텔 배경 */
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#fdebf7");
+      bgGrad.addColorStop(0.5, "#f4f1ff");
+      bgGrad.addColorStop(1, "#e4f3ff");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      /* 2. 외곽 클레이 상장 보드 */
+      ctx.save();
+      ctx.shadowColor = "rgba(122, 108, 178, 0.22)";
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 16;
+      drawRoundRect(ctx, 48, 42, W - 96, H - 84, 42);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, 48, 42, W - 96, H - 84, 42);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#e3dbfa";
+      ctx.stroke();
+
+      /* 3. 상단: 교표 자리 + 학교명 + 제목 + 모은 배지 5개 */
+      const embCx = 132;
+      const embCy = 122;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(embCx, embCy, 36, 0, Math.PI * 2);
+      ctx.fillStyle = "#e6e8f0";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#cfd4e2";
+      ctx.stroke();
+      if (emblemImg) {
+        ctx.clip();
+        ctx.drawImage(emblemImg, embCx - 36, embCy - 36, 72, 72);
+      } else {
+        ctx.fillStyle = "#676d82";
+        ctx.font = "700 14px " + bodyFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(APP_CONTENT.emblem.label, embCx, embCy);
+      }
+      ctx.restore();
+
+      if (emblemImg && APP_CONTENT.emblem.isAiGenerated) {
+        ctx.fillStyle = "#8a8fa3";
+        ctx.font = "500 11px " + bodyFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(APP_CONTENT.aiCreditText, embCx, embCy + 40);
+      }
+
+      ctx.fillStyle = "#5d5673";
+      ctx.font = "400 26px " + titleFont;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(APP_CONTENT.schoolName, 180, embCy);
+
+      /* 중앙 제목 */
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#2a243d";
+      ctx.font = "400 46px " + titleFont;
+      ctx.fillText(APP_CONTENT.certificate.title, W / 2, 122);
+
+      /* 우측 모은 배지 5개 (투명 배경 육각형 배지 비율 유지, 대칭 여백 맞춤) */
+      const badgeW = 54;
+      const badgeH = 66;
+      const badgeGap = 10;
+      const badgeTotalW = badgeW * 5 + badgeGap * 4;
+      const badgeStartX = 1512 - badgeTotalW;
+      const badgeY = 86;
+      let drewAiBadge = false;
+
+      APP_CONTENT.values.forEach(function (v, idx) {
+        const bx = badgeStartX + idx * (badgeW + badgeGap);
+        if (badgeImgs && badgeImgs[idx]) {
+          ctx.drawImage(badgeImgs[idx], bx, badgeY, badgeW, badgeH);
+          if (v.badgeImageIsAi) drewAiBadge = true;
+        } else {
+          const grad = ctx.createLinearGradient(bx, badgeY + 5, bx, badgeY + 5 + badgeW);
+          grad.addColorStop(0, v.theme.light);
+          grad.addColorStop(1, v.theme.main);
+          drawRoundRect(ctx, bx, badgeY + 5, badgeW, badgeW, 16);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          drawRoundRect(ctx, bx + 6, badgeY + 11, badgeW - 12, badgeW - 12, 11);
+          ctx.fillStyle = "#e6e8f0";
+          ctx.fill();
+
+          ctx.fillStyle = "#555c70";
+          ctx.font = "700 12px " + bodyFont;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(v.name, bx + badgeW / 2, badgeY + 5 + badgeW / 2);
+        }
+      });
+
+      if (drewAiBadge) {
+        ctx.fillStyle = "#8a8fa3";
+        ctx.font = "500 12px " + bodyFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(APP_CONTENT.badgeAiCreditText, badgeStartX + badgeTotalW / 2, badgeY + badgeH + 4);
+      }
+
+      /* 다짐 문구 (전체 가로 폭 중앙 정렬) */
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#5d5673";
+      ctx.font = "700 20px " + bodyFont;
+      ctx.fillText(APP_CONTENT.certificate.statement, W / 2, 190);
+
+      /* 4. 중앙: 5대 핵심 가치별 약속 15개 (출처 없이 전체 문장 표시) */
+      const gridX = 88;
+      const gridY = 218;
+      const gridW = W - 176;
+      const gridH = 524;
+      const colGap = 18;
+      const colW = (gridW - colGap * 4) / 5;
+
+      APP_CONTENT.values.forEach(function (v, idx) {
+        const cx = gridX + idx * (colW + colGap);
+        drawRoundRect(ctx, cx, gridY, colW, gridH, 26);
+        ctx.fillStyle = v.theme.tint;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = v.theme.light;
+        ctx.stroke();
+
+        ctx.fillStyle = v.theme.ink;
+        ctx.font = "400 27px " + titleFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(v.order + ". " + v.name, cx + colW / 2, gridY + 36);
+
+        ctx.beginPath();
+        ctx.moveTo(cx + 20, gridY + 62);
+        ctx.lineTo(cx + colW - 20, gridY + 62);
+        ctx.strokeStyle = "rgba(42, 36, 61, 0.12)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        v.pledges.forEach(function (pledgeItem, pIdx) {
+          const py = gridY + 82 + pIdx * 144;
+          ctx.fillStyle = v.theme.ink;
+          ctx.font = "700 16px " + bodyFont;
+          ctx.fillText("약속 " + (pIdx + 1), cx + 18, py);
+
+          ctx.fillStyle = "#2a243d";
+          ctx.font = "500 16.5px " + bodyFont;
+          drawWrappedText(ctx, getPledgeText(pledgeItem), cx + 18, py + 24, colW - 36, 23, 5);
+        });
+      });
+
+      /* 5. 하단: 날짜 · 이름 · 서명 */
+      const footY = 762;
+      const footH = 142;
+
+      drawRoundRect(ctx, 88, footY, 340, footH, 24);
+      ctx.fillStyle = "#f7f5fc";
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#84899c";
+      ctx.font = "700 18px " + bodyFont;
+      ctx.fillText("다짐한 날짜", 116, footY + 24);
+      ctx.fillStyle = "#2a243d";
+      ctx.font = "400 32px " + titleFont;
+      ctx.fillText(dateStr, 116, footY + 66);
+
+      drawRoundRect(ctx, 452, footY, 440, footH, 24);
+      ctx.fillStyle = "#f7f5fc";
+      ctx.fill();
+      ctx.fillStyle = "#84899c";
+      ctx.font = "700 18px " + bodyFont;
+      ctx.fillText("이름", 480, footY + 24);
+      ctx.fillStyle = "#2a243d";
+      ctx.font = "400 38px " + titleFont;
+      ctx.fillText(studentName, 480, footY + 62);
+
+      const sigX = 916;
+      const sigW = 596;
+      drawRoundRect(ctx, sigX, footY, sigW, footH, 24);
+      ctx.fillStyle = "#f7f5fc";
+      ctx.fill();
+      ctx.fillStyle = "#84899c";
+      ctx.font = "700 18px " + bodyFont;
+      ctx.fillText("서명", sigX + 28, footY + 18);
+
+      const padX = sigX + 24;
+      const padY = footY + 46;
+      const padW = sigW - 48;
+      const padH = footH - 60;
+      drawRoundRect(ctx, padX, padY, padW, padH, 16);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#d9d2f2";
+      ctx.stroke();
+
+      ctx.save();
+      ctx.strokeStyle = "#2a243d";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      state.signatureStrokes.forEach(function (stroke) {
+        if (stroke.length === 0) return;
+        ctx.beginPath();
+        if (stroke.length === 1) {
+          ctx.arc(padX + stroke[0].x * padW, padY + stroke[0].y * padH, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#2a243d";
+          ctx.fill();
+        } else {
+          ctx.moveTo(padX + stroke[0].x * padW, padY + stroke[0].y * padH);
+          for (let i = 1; i < stroke.length; i++) {
+            ctx.lineTo(padX + stroke[i].x * padW, padY + stroke[i].y * padH);
+          }
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#8a8fa3";
+      ctx.font = "500 15px " + bodyFont;
+      ctx.fillText(APP_CONTENT.guidelineNotice, W / 2, H - 64);
+
+      return canvas;
+    }
+
+    async function exportCertificatePng(studentName, dateStr) {
+      const emblemImg = await loadImageSafe(APP_CONTENT.emblem.imageUrl);
+      const badgeImgs = await Promise.all(
+        APP_CONTENT.values.map(function (v) { return loadImageSafe(v.badgeImage); })
+      );
+
+      let dataUrl = "";
+      try {
+        const canvas = drawCertificateToCanvas(studentName, dateStr, emblemImg, badgeImgs);
+        dataUrl = canvas.toDataURL("image/png");
+      } catch (taintErr) {
+        /* file:// 환경에서 외부 로컬 이미지로 캔버스가 잠긴 경우 안전한 기본 배지 그래픽으로 재시도 */
+        try {
+          const fallbackCanvas = drawCertificateToCanvas(studentName, dateStr, null, null);
+          dataUrl = fallbackCanvas.toDataURL("image/png");
+        } catch (err) {
+          showToast("이미지 저장 중 오류가 생겼어요. 다시 시도해 주세요.");
+          return;
+        }
+      }
+
+      const safeName = studentName.replace(/[\\/:*?"<>|]/g, "");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = APP_CONTENT.certificate.fileNamePrefix + "_" + safeName + ".png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("다짐서 그림(PNG)이 저장되었어요!");
+    }
+
+    /* =========================================================================
+       5. 인쇄용 스티커 2종 (디벗 부착용 이름표 · A4 실천 점검용 스티커)
+       화면 미리보기 · A4 인쇄 · PNG 저장이 동일한 캔버스 렌더러를 사용
+       ========================================================================= */
+    let stickerAssetCache = null;
+
+    async function loadStickerAssets() {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      if (stickerAssetCache) return stickerAssetCache;
+      const emblemImg = await loadImageSafe(APP_CONTENT.emblem.imageUrl);
+      const badgeImgs = await Promise.all(
+        APP_CONTENT.values.map(function (v) { return loadImageSafe(v.badgeImage); })
+      );
+      stickerAssetCache = { emblemImg: emblemImg, badgeImgs: badgeImgs };
+      return stickerAssetCache;
+    }
+
+    function drawHexBadgeFallback(ctx, cx, cy, size, val) {
+      const r = size * 0.44;
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const px = cx + r * Math.cos(angle);
+        const py = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = val.theme.main;
+      ctx.fill();
+      ctx.lineWidth = Math.max(6, size * 0.055);
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 " + Math.round(size * 0.16) + "px 'Jua', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(val.name, cx, cy);
+      ctx.restore();
+    }
+
+    /* 스티커 1: 디벗 부착용 이름표 (1800 × 640 고해상도 가로형) */
+    function drawNameplateStickerCanvas(emblemImg, badgeImgs, targetCanvas) {
+      const W = 1800;
+      const H = 640;
+      const canvas = targetCanvas || document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const titleFont = "'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+      const bodyFont = "'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+      /* 바깥 연한 회색 여백 (칼선/재단이 잘 보이도록) */
+      ctx.fillStyle = "#E5E7EB";
+      ctx.fillRect(0, 0, W, H);
+
+      /* 메인 스티커 카드 */
+      const cardX = 24;
+      const cardY = 24;
+      const cardW = W - 48;
+      const cardH = H - 48;
+
+      drawRoundRect(ctx, cardX, cardY, cardW, cardH, 34);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#D4C9F5";
+      ctx.stroke();
+
+      /* 상단 장식 파스텔 띠 */
+      ctx.save();
+      drawRoundRect(ctx, cardX + 2, cardY + 2, cardW - 4, cardH - 4, 32);
+      ctx.clip();
+      const topGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY);
+      topGrad.addColorStop(0, "#FFE49E");
+      topGrad.addColorStop(0.25, "#BCE6FF");
+      topGrad.addColorStop(0.5, "#B5F2DB");
+      topGrad.addColorStop(0.75, "#FFC4D9");
+      topGrad.addColorStop(1, "#D5C6FF");
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(cardX, cardY, cardW, 14);
+      ctx.restore();
+
+      /* 1. 위 줄: 교표 + 학교명 + 약속 이름 + 손으로 쓸 빈칸 */
+      const topRowCenterY = 132;
+      const embR = 60;
+      const embCx = 128;
+      const embCy = topRowCenterY;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(embCx, embCy, embR + 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#E4DFF5";
+      ctx.stroke();
+      ctx.restore();
+
+      if (emblemImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(embCx, embCy, embR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(emblemImg, embCx - embR, embCy - embR, embR * 2, embR * 2);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#E4E6EE";
+        ctx.beginPath();
+        ctx.arc(embCx, embCy, embR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#676D82";
+        ctx.font = "700 22px " + bodyFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(APP_CONTENT.emblem.label, embCx, embCy);
+      }
+
+      /* 학교명 & 약속 이름 */
+      const textStartX = 216;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#5D5673";
+      ctx.font = "700 28px " + bodyFont;
+      ctx.fillText(APP_CONTENT.schoolName, textStartX, topRowCenterY - 28);
+
+      ctx.fillStyle = "#2A243D";
+      ctx.font = "400 48px " + titleFont;
+      ctx.fillText(APP_CONTENT.pledgeTitle, textStartX, topRowCenterY + 24);
+
+      /* 오른쪽 손글씨 빈칸 박스 (__학년 __반 __번 이름______) */
+      const blankBoxX = 836;
+      const blankBoxY = 72;
+      const blankBoxW = 900;
+      const blankBoxH = 118;
+
+      drawRoundRect(ctx, blankBoxX, blankBoxY, blankBoxW, blankBoxH, 24);
+      ctx.fillStyle = "#F7F5FC";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#D8D0F2";
+      ctx.stroke();
+
+      /* 빈칸 밑줄과 글자 정확 배치 */
+      const baseLineY = blankBoxY + 76;
+      ctx.strokeStyle = "#5D5673";
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+
+      function drawBlankField(lineX, lineW, label, labelAfter) {
+        ctx.fillStyle = "#2A243D";
+        ctx.font = "700 32px " + bodyFont;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        if (labelAfter) {
+          ctx.beginPath();
+          ctx.moveTo(lineX, baseLineY);
+          ctx.lineTo(lineX + lineW, baseLineY);
+          ctx.stroke();
+          ctx.fillText(label, lineX + lineW + 10, baseLineY - 2);
+        } else {
+          ctx.fillText(label, lineX, baseLineY - 2);
+          const lw = ctx.measureText(label).width;
+          ctx.beginPath();
+          ctx.moveTo(lineX + lw + 12, baseLineY);
+          ctx.lineTo(lineX + lw + 12 + lineW, baseLineY);
+          ctx.stroke();
+        }
+      }
+
+      drawBlankField(blankBoxX + 34, 78, "학년", true);
+      drawBlankField(blankBoxX + 206, 78, "반", true);
+      drawBlankField(blankBoxX + 350, 78, "번", true);
+      drawBlankField(blankBoxX + 498, 294, "이름", false);
+
+      /* 위/아래 구분선 */
+      ctx.beginPath();
+      ctx.moveTo(64, 218);
+      ctx.lineTo(W - 64, 218);
+      ctx.strokeStyle = "#EAE5F8";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      /* 2. 아래 줄: 배지 5개 나란히 + 배지마다 아래에 가치 이름 */
+      const rowX = 64;
+      const rowY = 240;
+      const rowW = W - 128;
+      const tileGap = 24;
+      const tileW = (rowW - tileGap * 4) / 5;
+      const tileH = 322;
+
+      APP_CONTENT.values.forEach(function (v, idx) {
+        const tx = rowX + idx * (tileW + tileGap);
+        const cx = tx + tileW / 2;
+
+        drawRoundRect(ctx, tx, rowY, tileW, tileH, 26);
+        ctx.fillStyle = v.theme.tint;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = v.theme.light;
+        ctx.stroke();
+
+        const bImg = badgeImgs && badgeImgs[idx];
+        const badgeH = 224;
+        const badgeW = Math.round(badgeH * (262 / 320));
+        const bx = cx - badgeW / 2;
+        const by = rowY + 18;
+
+        if (bImg) {
+          ctx.drawImage(bImg, bx, by, badgeW, badgeH);
+        } else {
+          drawHexBadgeFallback(ctx, cx, by + badgeH / 2, badgeH, v);
+        }
+
+        ctx.fillStyle = v.theme.ink;
+        ctx.font = "400 36px " + titleFont;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(v.name, cx, rowY + tileH - 36);
+      });
+
+      /* 하단 작은 회색 AI 출처 표기 */
+      ctx.fillStyle = "#8A8FA3";
+      ctx.font = "500 17px " + bodyFont;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(APP_CONTENT.badgeAiCreditText, W / 2, H - 46);
+
+      return canvas;
+    }
+
+    /* 스티커 2: 실천 점검용 스티커 A4 시트 (1240 × 1754, 5종 × 6줄 = 30개, 흰 칼선 선명 표시) */
+    function drawPracticeSheetCanvas(badgeImgs, targetCanvas) {
+      const W = 1240;
+      const H = 1754;
+      const canvas = targetCanvas || document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const bodyFont = "'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+      /* 균일한 연한 회색 바탕 (배지의 흰 칼선이 또렷이 보이도록, 그림자 없음) */
+      ctx.fillStyle = "#E5E7EB";
+      ctx.fillRect(0, 0, W, H);
+
+      const cols = 5;
+      const rows = 6;
+      const badgeW = 200;
+      const badgeH = Math.round(badgeW * (320 / 262)); /* 244 */
+      const gapX = 28;
+      const gapY = 28;
+
+      const totalW = cols * badgeW + (cols - 1) * gapX;
+      const startX = Math.round((W - totalW) / 2);
+      const startY = 58;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const val = APP_CONTENT.values[c];
+          const bImg = badgeImgs && badgeImgs[c];
+          const bx = startX + c * (badgeW + gapX);
+          const by = startY + r * (badgeH + gapY);
+
+          if (bImg) {
+            ctx.drawImage(bImg, bx, by, badgeW, badgeH);
+          } else {
+            drawHexBadgeFallback(ctx, bx + badgeW / 2, by + badgeH / 2, badgeW, val);
+          }
+        }
+      }
+
+      /* 시트 맨 아래 작은 회색 글씨 */
+      ctx.fillStyle = "#6B7280";
+      ctx.font = "500 20px " + bodyFont;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(APP_CONTENT.badgeAiCreditText, W / 2, H - 42);
+
+      return canvas;
+    }
+
+    function buildPrintFallbackHtml(tab) {
+      if (tab === "nameplate") {
+        const badgeCards = APP_CONTENT.values.map(function (v) {
+          return (
+            '<div class="print-fallback-badge-card" style="background:' + v.theme.tint + ";border:0.5mm solid " + v.theme.light + ';">' +
+              '<img src="' + escapeHtml(v.badgeImage) + '" alt="' + escapeHtml(v.badgeName) + '" />' +
+              '<div style="font-family:var(--font-title);font-size:11pt;color:' + v.theme.ink + ';">' + escapeHtml(v.name) + "</div>" +
+            "</div>"
+          );
+        }).join("");
+        return (
+          '<div class="print-fallback-nameplate">' +
+            '<div class="print-fallback-nameplate-inner">' +
+              '<div class="print-fallback-top">' +
+                '<div class="print-fallback-brand">' +
+                  '<img src="' + escapeHtml(APP_CONTENT.emblem.imageUrl) + '" alt="교표" />' +
+                  '<div>' +
+                    '<div style="font-size:9pt;font-weight:700;color:#5d5673;">' + escapeHtml(APP_CONTENT.schoolName) + "</div>" +
+                    '<div style="font-family:var(--font-title);font-size:15pt;color:#2a243d;">' + escapeHtml(APP_CONTENT.pledgeTitle) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                '<div class="print-fallback-blanks">____학년 &nbsp;____반 &nbsp;____번 &nbsp;이름 ____________</div>' +
+              "</div>" +
+              '<div class="print-fallback-badges">' + badgeCards + "</div>" +
+              '<div class="print-fallback-credit">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      let imgs = "";
+      for (let r = 0; r < 6; r++) {
+        APP_CONTENT.values.forEach(function (v) {
+          imgs += '<img src="' + escapeHtml(v.badgeImage) + '" alt="' + escapeHtml(v.badgeName) + '" />';
+        });
+      }
+      return (
+        '<div class="print-fallback-practice">' +
+          '<div class="print-fallback-grid">' + imgs + "</div>" +
+          '<div class="print-fallback-credit">' + escapeHtml(APP_CONTENT.badgeAiCreditText) + "</div>" +
+        "</div>"
+      );
+    }
+
+    async function printActiveSticker() {
+      const assets = await loadStickerAssets();
+      const tab = state.activeStickerTab;
+      const printEl = document.getElementById("print-sheet");
+      printEl.className = tab === "nameplate" ? "is-nameplate" : "is-practice";
+
+      let dataUrl = "";
+      try {
+        const canvas = tab === "nameplate"
+          ? drawNameplateStickerCanvas(assets.emblemImg, assets.badgeImgs)
+          : drawPracticeSheetCanvas(assets.badgeImgs);
+        dataUrl = canvas.toDataURL("image/png");
+      } catch (taintErr) {
+        dataUrl = "";
+      }
+
+      if (dataUrl) {
+        const imgCls = tab === "nameplate" ? "print-img--nameplate" : "print-img--practice";
+        printEl.innerHTML = '<img class="' + imgCls + '" src="' + dataUrl + '" alt="인쇄용 스티커" />';
+        const imgEl = printEl.querySelector("img");
+        await new Promise(function (resolve) {
+          if (imgEl.complete) resolve();
+          else {
+            imgEl.onload = resolve;
+            imgEl.onerror = resolve;
+          }
+        });
+      } else {
+        printEl.innerHTML = buildPrintFallbackHtml(tab);
+      }
+
+      window.print();
+    }
+
+    function triggerPngDownload(dataUrl, fileName) {
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function exportBothStickersPng() {
+      const assets = await loadStickerAssets();
+      const schoolPrefix = APP_CONTENT.schoolName.replace(/[\\/:*?"<>|]/g, "");
+
+      let url1 = "";
+      let url2 = "";
+      try {
+        const c1 = drawNameplateStickerCanvas(assets.emblemImg, assets.badgeImgs);
+        const c2 = drawPracticeSheetCanvas(assets.badgeImgs);
+        url1 = c1.toDataURL("image/png");
+        url2 = c2.toDataURL("image/png");
+      } catch (taintErr) {
+        try {
+          const c1Fallback = drawNameplateStickerCanvas(null, null);
+          const c2Fallback = drawPracticeSheetCanvas(null);
+          url1 = c1Fallback.toDataURL("image/png");
+          url2 = c2Fallback.toDataURL("image/png");
+        } catch (err) {
+          showToast("PNG 저장 중 오류가 생겼어요. 다시 시도해 주세요.");
+          return;
+        }
+      }
+
+      triggerPngDownload(url1, schoolPrefix + "_디벗부착용_이름표_스티커.png");
+      setTimeout(function () {
+        triggerPngDownload(url2, schoolPrefix + "_실천점검용_배지스티커_A4.png");
+      }, 350);
+      showToast("스티커 2종(이름표·실천 점검용)을 PNG로 저장했어요!");
+    }
+
+    function renderStickerScreen() {
+      const isNameplate = state.activeStickerTab === "nameplate";
+      const caption = isNameplate
+        ? "디벗 뒷면에 붙이는 가로형 이름표 스티커예요. (인쇄하면 A4에 맞춰 출력돼요)"
+        : "배지 5종을 A4 한 장에 30개(5종 × 6줄) 배치한 실천 점검용 스티커 시트예요.";
+
+      stageEl.innerHTML =
+        '<section class="screen">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-sticker-back">← 처음으로</button>' +
+              '<span class="topbar-brand">스티커 인쇄</span>' +
+              '<span class="topbar-sep" aria-hidden="true">·</span>' +
+              '<span class="topbar-sub">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+            "</div>" +
+            '<div class="topbar-right">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-sticker-print">인쇄</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-sticker-png">PNG로 저장</button>' +
+            "</div>" +
+          "</header>" +
+          '<div class="sticker-tabs" role="tablist" aria-label="스티커 종류 선택">' +
+            '<button type="button" role="tab" aria-selected="' + (isNameplate ? "true" : "false") + '" class="sticker-tab ' + (isNameplate ? "is-active" : "") + '" data-sticker-tab="nameplate">1. 디벗 부착용 이름표</button>' +
+            '<button type="button" role="tab" aria-selected="' + (!isNameplate ? "true" : "false") + '" class="sticker-tab ' + (!isNameplate ? "is-active" : "") + '" data-sticker-tab="practice">2. 실천 점검용 스티커 (A4)</button>' +
+          "</div>" +
+          '<div class="clay-card sticker-preview-board">' +
+            '<div class="sticker-canvas-frame">' +
+              '<canvas id="sticker-preview-canvas" class="sticker-preview-canvas" aria-label="' + escapeHtml(isNameplate ? "디벗 부착용 이름표 스티커 미리보기" : "실천 점검용 스티커 A4 시트 미리보기") + '"></canvas>' +
+            "</div>" +
+            '<p class="sticker-preview-caption">' + escapeHtml(caption) + "</p>" +
+          "</div>" +
+        "</section>";
+
+      document.getElementById("btn-sticker-back").addEventListener("click", function () {
+        state.screen = "start";
+        render();
+      });
+
+      document.getElementById("btn-sticker-print").addEventListener("click", function () {
+        printActiveSticker();
+      });
+
+      document.getElementById("btn-sticker-png").addEventListener("click", function () {
+        exportBothStickersPng();
+      });
+
+      stageEl.querySelectorAll("[data-sticker-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const nextTab = btn.getAttribute("data-sticker-tab");
+          if (nextTab && nextTab !== state.activeStickerTab) {
+            state.activeStickerTab = nextTab;
+            renderStickerScreen();
+          }
+        });
+      });
+
+      /* 캔버스 미리보기 렌더 (화면과 저장 PNG가 완전히 동일) */
+      const previewCanvas = document.getElementById("sticker-preview-canvas");
+      const currentTab = state.activeStickerTab;
+      loadStickerAssets().then(function (assets) {
+        if (state.screen !== "stickers" || state.activeStickerTab !== currentTab) return;
+        const target = document.getElementById("sticker-preview-canvas");
+        if (!target || target !== previewCanvas) return;
+        if (currentTab === "nameplate") {
+          drawNameplateStickerCanvas(assets.emblemImg, assets.badgeImgs, target);
+        } else {
+          drawPracticeSheetCanvas(assets.badgeImgs, target);
+        }
+      });
+    }
+
+    /* =========================================================================
+       6. 만화 모아보기 (5편 자유 감상 · 학생 진행 및 배지에 영향 없음)
+       ========================================================================= */
+    function renderComicGalleryScreen() {
+      stopCurrentAudio();
+      stopComicTimer();
+
+      if (state.galleryComicIdx === null) {
+        const cardsHtml = APP_CONTENT.values.map(function (v, idx) {
+          const thumbUrl = (v.comic && Array.isArray(v.comic.panels) && v.comic.panels[0])
+            ? v.comic.panels[0].imageUrl
+            : "";
+          const styleVars =
+            "--gallery-light:" + v.theme.light +
+            ";--gallery-tint:" + v.theme.tint +
+            ";--gallery-ink:" + v.theme.ink + ";";
+          return (
+            '<button type="button" class="gallery-card" style="' + styleVars + '" data-watch-comic="' + idx + '">' +
+              '<div class="gallery-thumb">' +
+                (thumbUrl ? '<img src="' + escapeHtml(thumbUrl) + '" alt="' + escapeHtml(v.name + " 4컷 만화 미리보기") + '" />' : "") +
+              "</div>" +
+              '<span class="gallery-card-num">0' + v.order + "</span>" +
+              '<span class="gallery-card-title">' + escapeHtml(v.name) + "</span>" +
+              '<span class="gallery-card-sub">4컷 만화 보기</span>' +
+            "</button>"
+          );
+        }).join("");
+
+        stageEl.innerHTML =
+          '<section class="screen">' +
+            '<header class="topbar">' +
+              '<div class="topbar-left">' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-gallery-home">← 처음으로</button>' +
+                '<span class="topbar-brand">만화 모아보기</span>' +
+                '<span class="topbar-sep" aria-hidden="true">·</span>' +
+                '<span class="topbar-sub">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+              "</div>" +
+            "</header>" +
+            '<div class="clay-card gallery-board">' +
+              '<div class="gallery-grid">' + cardsHtml + "</div>" +
+              '<div class="ai-credit">그림·목소리: 생성형 AI로 제작</div>' +
+            "</div>" +
+          "</section>";
+
+        document.getElementById("btn-gallery-home").addEventListener("click", function () {
+          state.screen = "start";
+          render();
+        });
+
+        stageEl.querySelectorAll("[data-watch-comic]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-watch-comic"));
+            state.galleryComicIdx = idx;
+            state.activeComicPanelIdx = 0;
+            renderComicGalleryScreen();
+          });
+        });
+        return;
+      }
+
+      /* 선택한 만화 재생 (주도성 만화와 동일한 화면·말풍선·목소리·자동 넘김) */
+      const val = APP_CONTENT.values[state.galleryComicIdx];
+      const panels = Array.isArray(val.comic.panels) ? val.comic.panels : [];
+      const panelIdx = Math.min(state.activeComicPanelIdx, panels.length - 1);
+      const panel = panels[panelIdx];
+      const alignCls = "comic-bubble--" + (panel.bubbleAlign || "center");
+      const creditText = val.comic.creditText || "그림·목소리: 생성형 AI로 제작";
+      const flowThemeStyle =
+        "--flow-accent:" + val.theme.main +
+        ";--flow-accent-light:" + val.theme.light +
+        ";--flow-accent-dark:" + (val.theme.dark || val.theme.main) +
+        ";--flow-accent-ink:" + val.theme.ink +
+        ";--flow-tint:" + val.theme.tint + ";";
+
+      const bubbleHtml = panel.dialogue
+        ? '<div class="comic-bubble ' + alignCls + '" id="comic-bubble">' +
+            (panel.speaker ? '<span class="comic-bubble-speaker">' + escapeHtml(panel.speaker) + "</span>" : "") +
+            '<span class="comic-bubble-text">' + escapeHtml(panel.dialogue) + "</span>" +
+          "</div>"
+        : "";
+
+      stageEl.innerHTML =
+        '<section class="screen is-value-flow" style="' + flowThemeStyle + '">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-gallery-list">← 만화 목록</button>' +
+              '<span class="topbar-brand">' + escapeHtml(val.order + ". " + val.name) + "</span>" +
+              '<span class="topbar-sep" aria-hidden="true">·</span>' +
+              '<span class="topbar-sub">4컷 만화</span>' +
+            "</div>" +
+          "</header>" +
+          '<div class="flow-body">' +
+            '<div class="clay-card flow-card flow-card--comic">' +
+              '<div class="comic-progress-track" role="progressbar" aria-label="만화 진행률" aria-valuemin="0" aria-valuemax="100">' +
+                '<div class="comic-progress-fill" id="comic-progress-fill"></div>' +
+              "</div>" +
+              '<div class="comic-stage-wrap">' +
+                '<div class="comic-frame-slot">' +
+                  '<div class="comic-stage-frame" id="comic-stage-frame">' +
+                    '<img class="comic-stage-img" id="comic-stage-img" src="' + escapeHtml(panel.imageUrl) + '" alt="' + escapeHtml(val.name + " 만화") + '" />' +
+                    bubbleHtml +
+                  "</div>" +
+                "</div>" +
+                '<div class="ai-credit">' + escapeHtml(creditText) + "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</section>";
+
+      document.getElementById("btn-gallery-list").addEventListener("click", function () {
+        state.galleryComicIdx = null;
+        state.activeComicPanelIdx = 0;
+        renderComicGalleryScreen();
+      });
+
+      panels.forEach(function (p) {
+        if (p.imageUrl) {
+          const preloadImg = new Image();
+          preloadImg.src = p.imageUrl;
+        }
+        if (p.audioUrl) {
+          const preloadAudio = new Audio();
+          preloadAudio.preload = "auto";
+          preloadAudio.src = p.audioUrl;
+        }
+      });
+
+      startComicPanelPlayback(val, [], 0, true);
+    }
+
+    /* 초기 실행 */
+    render();
+  </script>
+</body>
+</html>
