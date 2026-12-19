@@ -1145,6 +1145,871 @@
       min-height: 1.5em;
     }
 
+    /* Interactive Situation Mission Screen (D-bot mockup, zero new colors) */
+    .flow-card--mission {
+      padding: clamp(14px, 2cqh, 24px) clamp(20px, 2.8cqw, 36px);
+      gap: clamp(8px, 1.2cqh, 14px);
+      justify-content: space-between;
+    }
+    .sm-header {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.6cqh, 8px);
+      flex-shrink: 0;
+    }
+    .sm-title-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1cqw, 14px);
+      flex-wrap: nowrap;
+    }
+    .sm-tag {
+      font-family: var(--font-title);
+      font-size: clamp(13px, 1.25cqw, 16px);
+      color: var(--flow-accent-ink);
+      background: var(--flow-tint);
+      border: 2px solid var(--flow-accent-light);
+      padding: 2px clamp(10px, 1.1cqw, 14px);
+      border-radius: 999px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .sm-title {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 2.4cqw, 32px);
+      color: var(--ink-main);
+      line-height: 1.2;
+    }
+    .sm-situation {
+      font-size: clamp(14px, 1.38cqw, 18px);
+      font-weight: 500;
+      color: var(--ink-sub);
+      line-height: 1.35;
+    }
+    .sm-instruction {
+      font-size: clamp(16px, 1.75cqw, 23px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+    }
+
+    /* Fake D-bot Tablet Frame */
+    .dbot-frame {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-soft);
+      border: 3px solid var(--ink-main);
+      border-radius: clamp(18px, 2.2cqw, 28px);
+      padding: clamp(8px, 1.1cqh, 12px) clamp(12px, 1.5cqw, 20px) clamp(12px, 1.5cqh, 18px);
+      box-shadow: var(--clay-sub-shadow);
+      gap: clamp(8px, 1.2cqh, 14px);
+    }
+    .dbot-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px clamp(4px, 0.7cqh, 8px);
+      border-bottom: 2px solid var(--surface-placeholder);
+      flex-shrink: 0;
+    }
+    .dbot-camera {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface-placeholder-border);
+      flex-shrink: 0;
+    }
+    .dbot-app-name {
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.35cqw, 18px);
+      color: var(--ink-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dbot-status {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 700;
+      color: var(--flow-accent-ink);
+    }
+
+    /* 1 -> 2 -> 3 -> 4 Order Slots Row */
+    .order-slots-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: clamp(4px, 0.6cqw, 8px);
+      flex-shrink: 0;
+    }
+    .order-slot {
+      min-height: clamp(50px, 8.2cqh, 74px);
+      border-radius: clamp(12px, 1.4cqw, 18px);
+      background: #ffffff;
+      border: 2.5px dashed var(--surface-placeholder-border);
+      padding: clamp(4px, 0.7cqh, 8px) clamp(6px, 0.8cqw, 10px);
+      display: flex;
+      align-items: center;
+      gap: clamp(5px, 0.6cqw, 8px);
+      transition: border-color 180ms var(--ease-clay), background 180ms var(--ease-clay), transform 180ms var(--ease-clay);
+    }
+    .order-slot.is-next {
+      border-style: solid;
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+      box-shadow: 0 4px 12px var(--flow-accent-shadow);
+    }
+    .order-slot.is-filled {
+      border-style: solid;
+      border-color: #2fb470;
+      background: #e7fbf1;
+    }
+    .order-slot-num {
+      width: clamp(24px, 2.5cqw, 32px);
+      height: clamp(24px, 2.5cqw, 32px);
+      border-radius: 50%;
+      background: var(--surface-placeholder);
+      color: var(--ink-sub);
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.4cqw, 18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .order-slot.is-next .order-slot-num {
+      background: var(--flow-accent);
+      color: var(--flow-btn-ink, #ffffff);
+    }
+    .order-slot.is-filled .order-slot-num {
+      background: #2fb470;
+      color: #ffffff;
+    }
+    .order-slot-content {
+      font-size: clamp(12px, 1.15cqw, 15px);
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      word-break: keep-all;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .order-slot.is-filled .order-slot-content {
+      color: var(--ink-main);
+    }
+    .order-slot-emoji {
+      font-size: clamp(18px, 1.9cqw, 24px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .order-slot-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.4cqw, 18px);
+      color: var(--ink-muted);
+    }
+
+    /* 2x2 Big Tactile Task Buttons */
+    .order-cards-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(8px, 1.2cqw, 14px);
+    }
+    .order-task-btn {
+      position: relative;
+      border: 2.5px solid var(--surface-placeholder);
+      border-radius: clamp(16px, 1.8cqw, 22px);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      padding: clamp(8px, 1.2cqh, 14px) clamp(12px, 1.5cqw, 20px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.3cqw, 16px);
+      text-align: left;
+      transition: transform 150ms var(--ease-clay), border-color 150ms var(--ease-clay), background 150ms var(--ease-clay);
+      min-height: 0;
+      min-width: 0;
+    }
+    .order-task-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--flow-accent-light);
+    }
+    .order-task-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+    .order-task-btn:disabled {
+      cursor: default;
+    }
+    .order-task-btn.is-correct {
+      border-color: #2fb470;
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+    }
+    .order-task-btn.is-wrong {
+      border-color: #e05a84;
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      animation: missionWrongShake 360ms ease-in-out;
+    }
+    @keyframes missionWrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(5px); }
+    }
+    .order-task-emoji {
+      width: clamp(46px, 5.2cqw, 66px);
+      height: clamp(46px, 5.2cqw, 66px);
+      border-radius: clamp(14px, 1.5cqw, 18px);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(26px, 3cqw, 40px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .order-task-btn.is-correct .order-task-emoji {
+      background: #ffffff;
+    }
+    .order-task-text {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.58cqw, 21px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+      word-break: keep-all;
+      flex: 1;
+    }
+    .order-task-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: clamp(26px, 2.7cqw, 34px);
+      height: clamp(26px, 2.7cqw, 34px);
+      border-radius: 50%;
+      background: #2fb470;
+      color: #ffffff;
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.5cqw, 19px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(47, 180, 112, 0.35);
+    }
+
+    /* Result Bar */
+    .sm-result {
+      flex-shrink: 0;
+      min-height: clamp(50px, 7.6cqh, 68px);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      background: var(--surface-soft);
+      border: 2px solid var(--surface-placeholder);
+      padding: clamp(8px, 1.1cqh, 12px) clamp(14px, 1.8cqw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4cqw, 18px);
+    }
+    .sm-result.is-hint {
+      background: #fff0f4;
+      border-color: #e05a84;
+    }
+    .sm-result.is-done {
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      border-color: #2fb470;
+    }
+    .sm-result-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .sm-result-title {
+      font-family: var(--font-title);
+      font-size: clamp(17px, 1.75cqw, 23px);
+      color: #1f8a54;
+      line-height: 1.2;
+    }
+    .sm-result-text {
+      font-size: clamp(14px, 1.4cqw, 18px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .sm-result.is-hint .sm-result-text {
+      color: var(--ink-main);
+    }
+    .sm-result.is-idle .sm-result-text {
+      color: var(--ink-sub);
+    }
+    .sm-result .btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Purpose Mission: Notification Center (dismiss distractors) */
+    .notif-list {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 0.9cqh, 10px);
+    }
+    .notif-row {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.3cqw, 16px);
+      padding: clamp(6px, 0.9cqh, 10px) clamp(10px, 1.4cqw, 16px);
+      border-radius: clamp(14px, 1.5cqw, 18px);
+      background: #ffffff;
+      border: 2.5px solid var(--surface-placeholder);
+      box-shadow: var(--clay-sub-shadow);
+      transition: transform 180ms var(--ease-clay), border-color 180ms var(--ease-clay), background 180ms var(--ease-clay), opacity 220ms var(--ease-clay);
+    }
+    .notif-row.is-dismissed {
+      border-color: #2fb470;
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      opacity: 0.78;
+    }
+    .notif-row.is-wrong {
+      border-color: #e05a84;
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      animation: missionWrongShake 360ms ease-in-out;
+    }
+    .notif-emoji {
+      width: clamp(38px, 4.2cqw, 52px);
+      height: clamp(38px, 4.2cqw, 52px);
+      border-radius: clamp(11px, 1.3cqw, 15px);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 2.5cqw, 32px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .notif-row.is-dismissed .notif-emoji {
+      background: #ffffff;
+    }
+    .notif-copy {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .notif-sender {
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.45cqw, 19px);
+      color: var(--ink-main);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .notif-body {
+      font-size: clamp(12px, 1.22cqw, 16px);
+      font-weight: 500;
+      color: var(--ink-sub);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .notif-row.is-dismissed .notif-sender,
+    .notif-row.is-dismissed .notif-body {
+      color: #1f8a54;
+    }
+    .notif-close-btn {
+      flex-shrink: 0;
+      min-width: clamp(46px, 4.6cqw, 58px);
+      height: clamp(40px, 5.6cqh, 52px);
+      border-radius: clamp(12px, 1.3cqw, 16px);
+      border: 2.5px solid var(--surface-placeholder-border);
+      background: var(--surface-soft);
+      color: var(--ink-main);
+      font-family: var(--font-title);
+      font-size: clamp(18px, 1.9cqw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 140ms var(--ease-clay), border-color 140ms var(--ease-clay), background 140ms var(--ease-clay);
+    }
+    .notif-close-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+      color: var(--flow-accent-ink);
+    }
+    .notif-close-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .notif-close-btn:disabled {
+      border-color: #2fb470;
+      background: #2fb470;
+      color: #ffffff;
+      cursor: default;
+      font-size: clamp(13px, 1.25cqw, 16px);
+      padding: 0 10px;
+    }
+
+    /* Inclusion Mission: Group Role Board (drag-and-drop + tap-to-assign) */
+    .assign-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2cqh, 14px);
+    }
+    .assign-slots-grid {
+      flex: 1.08;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(6px, 0.9cqw, 12px);
+    }
+    .assign-slot {
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      border: 2.5px dashed var(--surface-placeholder-border);
+      background: #ffffff;
+      padding: clamp(6px, 1cqh, 10px) clamp(8px, 0.9cqw, 12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(4px, 0.7cqh, 8px);
+      text-align: center;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 150ms var(--ease-clay), border-color 150ms var(--ease-clay), background 150ms var(--ease-clay), box-shadow 150ms var(--ease-clay);
+    }
+    .assign-slot.is-drop-ready {
+      border-style: solid;
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+    }
+    .assign-slot.is-drop-hover {
+      border-style: solid;
+      border-color: var(--flow-accent-dark);
+      background: var(--flow-tint);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 14px var(--flow-accent-shadow);
+    }
+    .assign-slot.is-filled {
+      border-style: solid;
+      border-color: #2fb470;
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      cursor: default;
+    }
+    .assign-slot.is-wrong {
+      border-style: solid;
+      border-color: #e05a84;
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      animation: missionWrongShake 360ms ease-in-out;
+    }
+    .assign-buddy-emoji {
+      font-size: clamp(24px, 2.8cqw, 36px);
+      line-height: 1;
+    }
+    .assign-buddy-name {
+      font-family: var(--font-title);
+      font-size: clamp(14px, 1.45cqw, 19px);
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+    .assign-buddy-trait {
+      font-size: clamp(11px, 1.05cqw, 14px);
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .assign-slot-dropzone {
+      width: 100%;
+      padding: clamp(5px, 0.7cqh, 8px) 6px;
+      border-radius: clamp(10px, 1.1cqw, 13px);
+      background: var(--surface-soft);
+      border: 2px dashed var(--surface-placeholder-border);
+      font-size: clamp(11px, 1.05cqw, 13px);
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .assign-slot.is-drop-ready .assign-slot-dropzone,
+    .assign-slot.is-drop-hover .assign-slot-dropzone {
+      background: #ffffff;
+      border-color: var(--flow-accent);
+      color: var(--flow-accent-ink);
+    }
+    .assign-slot.is-filled .assign-slot-dropzone {
+      background: #ffffff;
+      border: 2px solid #2fb470;
+      color: #1f8a54;
+    }
+    .assign-tray {
+      flex: 0.92;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(6px, 0.9cqw, 12px);
+    }
+    .assign-role-card {
+      border: 2.5px solid var(--surface-placeholder);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      padding: clamp(6px, 1cqh, 10px) clamp(8px, 0.9cqw, 12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.7cqh, 8px);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      text-align: center;
+      min-width: 0;
+      transition: transform 140ms var(--ease-clay), border-color 140ms var(--ease-clay), background 140ms var(--ease-clay), opacity 140ms var(--ease-clay);
+    }
+    .assign-role-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--flow-accent-light);
+    }
+    .assign-role-card.is-selected {
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+      box-shadow: 0 6px 14px var(--flow-accent-shadow);
+      transform: translateY(-3px);
+    }
+    .assign-role-card.is-dragging {
+      opacity: 0.4;
+      cursor: grabbing;
+    }
+    .assign-role-card.is-assigned {
+      opacity: 0.35;
+      border-style: dashed;
+      background: var(--surface-soft);
+      box-shadow: none;
+      cursor: default;
+    }
+    .assign-role-emoji {
+      font-size: clamp(24px, 2.9cqw, 38px);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .assign-role-text {
+      font-size: clamp(12px, 1.22cqw, 16px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.25;
+      word-break: keep-all;
+      pointer-events: none;
+    }
+    .assign-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.04);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2.5px solid var(--flow-accent);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(42, 36, 61, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-main);
+      max-width: 240px;
+      word-break: keep-all;
+    }
+
+    /* Safety Mission: Photo Privacy Masking Card */
+    .photo-post-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.1cqh, 12px);
+      background: #ffffff;
+      border: 2.5px solid var(--surface-placeholder);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      padding: clamp(10px, 1.4cqh, 16px) clamp(12px, 1.6cqw, 20px);
+      box-shadow: var(--clay-sub-shadow);
+    }
+    .photo-post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .photo-post-title {
+      font-family: var(--font-title);
+      font-size: clamp(15px, 1.5cqw, 20px);
+      color: var(--ink-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .photo-post-badge {
+      font-size: clamp(11px, 1.05cqw, 14px);
+      font-weight: 700;
+      color: var(--flow-accent-ink);
+      background: var(--flow-tint);
+      border: 2px solid var(--flow-accent-light);
+      border-radius: 999px;
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+    .photo-scene-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(8px, 1.1cqw, 14px);
+      background: var(--surface-soft);
+      border: 2px solid var(--surface-placeholder);
+      border-radius: clamp(12px, 1.4cqw, 18px);
+      padding: clamp(8px, 1.2cqh, 14px) clamp(10px, 1.2cqw, 16px);
+    }
+    .mask-hotspot {
+      grid-column: span 2;
+      border-radius: clamp(12px, 1.4cqw, 18px);
+      border: 2.5px dashed var(--surface-placeholder-border);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      padding: clamp(8px, 1cqh, 12px) clamp(10px, 1.2cqw, 14px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1cqw, 12px);
+      text-align: left;
+      min-width: 0;
+      transition: transform 140ms var(--ease-clay), border-color 140ms var(--ease-clay), background 140ms var(--ease-clay);
+    }
+    .mask-hotspot:nth-child(4),
+    .mask-hotspot:nth-child(5) {
+      grid-column: span 3;
+    }
+    .mask-hotspot:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+    }
+    .mask-hotspot.is-masked {
+      border-style: solid;
+      border-color: #2fb470;
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      cursor: default;
+    }
+    .mask-hotspot.is-wrong {
+      border-style: solid;
+      border-color: #e05a84;
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      animation: missionWrongShake 360ms ease-in-out;
+    }
+    .mask-hotspot-emoji {
+      font-size: clamp(24px, 2.8cqw, 36px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .mask-hotspot-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .mask-hotspot-label {
+      font-size: clamp(11px, 1.05cqw, 14px);
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.15;
+    }
+    .mask-hotspot-value {
+      font-size: clamp(14px, 1.45cqw, 19px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .mask-hotspot.is-masked .mask-hotspot-value {
+      color: #1f8a54;
+    }
+
+    /* Transparency Mission: Slide Citation Editor (rewrite blanks) */
+    .slide-editor {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2cqh, 12px);
+    }
+    .slide-preview-card {
+      flex: 1.05;
+      min-height: 0;
+      background: #ffffff;
+      border: 2.5px solid var(--surface-placeholder);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      padding: clamp(10px, 1.3cqh, 16px) clamp(14px, 1.8cqw, 22px);
+      box-shadow: var(--clay-sub-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 0.9cqh, 10px);
+    }
+    .slide-preview-title {
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.65cqw, 22px);
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-preview-body {
+      font-size: clamp(13px, 1.32cqw, 17px);
+      font-weight: 500;
+      color: var(--ink-sub);
+      background: var(--surface-soft);
+      border-radius: clamp(10px, 1.1cqw, 14px);
+      padding: clamp(6px, 0.9cqh, 10px) clamp(10px, 1.2cqw, 14px);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .slide-blank-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.7cqh, 8px);
+    }
+    .slide-blank-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1cqw, 12px);
+      padding: clamp(6px, 0.8cqh, 9px) clamp(10px, 1.2cqw, 14px);
+      border-radius: clamp(10px, 1.2cqw, 14px);
+      border: 2.5px dashed var(--surface-placeholder-border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 150ms var(--ease-clay), background 150ms var(--ease-clay);
+    }
+    .slide-blank-row.is-active {
+      border-style: solid;
+      border-color: var(--flow-accent);
+      background: var(--flow-tint);
+      box-shadow: 0 4px 12px var(--flow-accent-shadow);
+    }
+    .slide-blank-row.is-fixed {
+      border-style: solid;
+      border-color: #2fb470;
+      background: #e7fbf1;
+      cursor: default;
+    }
+    .slide-blank-tag {
+      font-family: var(--font-title);
+      font-size: clamp(12px, 1.15cqw, 15px);
+      color: var(--flow-accent-ink);
+      flex-shrink: 0;
+    }
+    .slide-blank-row.is-fixed .slide-blank-tag {
+      color: #1f8a54;
+    }
+    .slide-blank-text {
+      font-size: clamp(13px, 1.32cqw, 17px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.25;
+      word-break: keep-all;
+      flex: 1;
+    }
+    .slide-blank-row:not(.is-fixed) .slide-blank-text {
+      color: #e05a84;
+      text-decoration: line-through;
+    }
+    .rewrite-choices-grid {
+      flex: 0.95;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(8px, 1.1cqw, 14px);
+    }
+    .rewrite-choice-btn {
+      border: 2.5px solid var(--surface-placeholder);
+      border-radius: clamp(14px, 1.6cqw, 20px);
+      background: #ffffff;
+      box-shadow: var(--clay-sub-shadow);
+      padding: clamp(8px, 1.2cqh, 14px) clamp(12px, 1.5cqw, 18px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.1cqw, 14px);
+      text-align: left;
+      min-width: 0;
+      transition: transform 140ms var(--ease-clay), border-color 140ms var(--ease-clay), background 140ms var(--ease-clay);
+    }
+    .rewrite-choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--flow-accent-light);
+    }
+    .rewrite-choice-btn.is-correct {
+      border-color: #2fb470;
+      background: linear-gradient(180deg, #e7fbf1 0%, #c6f4dc 100%);
+      cursor: default;
+    }
+    .rewrite-choice-btn.is-wrong {
+      border-color: #e05a84;
+      background: linear-gradient(180deg, #fff0f4 0%, #ffd9e4 100%);
+      animation: missionWrongShake 360ms ease-in-out;
+    }
+    .rewrite-choice-emoji {
+      width: clamp(40px, 4.4cqw, 56px);
+      height: clamp(40px, 4.4cqw, 56px);
+      border-radius: clamp(12px, 1.3cqw, 16px);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 2.6cqw, 34px);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .rewrite-choice-btn.is-correct .rewrite-choice-emoji {
+      background: #ffffff;
+    }
+    .rewrite-choice-text {
+      font-size: clamp(14px, 1.42cqw, 19px);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    /* Mission Gallery Emoji Thumbnail */
+    .gallery-thumb--mission {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(40px, 5.2cqw, 68px);
+      background: #ffffff;
+      border-color: var(--gallery-light, #dfd7f7);
+    }
+
     /* Audio Control (for future AI voice) */
     .audio-block {
       display: inline-flex;
@@ -2102,10 +2967,23 @@
             isAiGenerated: true
           },
           mission: {
+            type: "order",
+            title: "디벗 공부 순서 정하기",
+            situation: "탐구 활동 시간, 디벗을 켜고 과제를 시작하려 해요.",
+            instruction: "할 일 카드를 알맞은 순서대로 1번부터 4번까지 차례로 눌러요.",
+            tabletLabel: "오늘의 탐구 플래너",
+            hint: "디벗으로 찾기 전에 내 머릿속 생각부터 먼저 꺼내 볼까요?",
+            learned: "디벗을 쓰기 전에 스스로 먼저 생각하고, 찾은 내용은 다시 확인하며 배워요.",
             question: "",
             imageUrl: "",
             audioUrl: "",
-            isAiGenerated: true,
+            isAiGenerated: false,
+            items: [
+              { emoji: "📖", text: "찾은 내용을 책이나 선생님께 확인하기", shortLabel: "확인하기", correctOrder: 3 },
+              { emoji: "✏️", text: "공책에 내 생각을 짧게 적기", shortLabel: "내 생각 적기", correctOrder: 1 },
+              { emoji: "🗂️", text: "학습 기록을 보며 배운 점 정리하기", shortLabel: "배운 점 정리", correctOrder: 4 },
+              { emoji: "🔎", text: "디벗으로 궁금한 자료 찾아보기", shortLabel: "자료 찾기", correctOrder: 2 }
+            ],
             choices: []
           },
           pledges: [
@@ -2176,10 +3054,24 @@
             isAiGenerated: true
           },
           mission: {
+            type: "dismiss",
+            title: "공부와 상관없는 알림 닫기",
+            situation: "수학 시간, 디벗으로 분수 문제를 푸는데 알림이 계속 떠요.",
+            instruction: "공부와 상관없는 알림만 ✕를 눌러 닫아요.",
+            tabletLabel: "디벗 알림 창",
+            hint: "지금 수업이나 숙제에 꼭 필요한 알림은 닫지 말고 남겨 두어요!",
+            learned: "디벗은 단순한 재미가 아니라 정한 공부 목표에 맞게 사용해요.",
             question: "",
             imageUrl: "",
             audioUrl: "",
-            isAiGenerated: true,
+            isAiGenerated: false,
+            items: [
+              { emoji: "🎮", sender: "미니게임 이벤트", body: "오늘만 별 코인 2배 받기!", shouldClose: true },
+              { emoji: "📚", sender: "클래스룸 숙제 알림", body: "오늘의 분수 문제 3쪽 제출", shouldClose: false },
+              { emoji: "🎬", sender: "추천 영상 알림", body: "방금 올라온 웃긴 고양이 영상 보기", shouldClose: true },
+              { emoji: "🔔", sender: "선생님 공지", body: "모둠 활동 시작 시간 안내", shouldClose: false },
+              { emoji: "💬", sender: "단톡방 새 글", body: "하교하고 같이 놀자! 답장해 줘", shouldClose: true }
+            ],
             choices: []
           },
           pledges: [
@@ -2250,10 +3142,29 @@
             isAiGenerated: true
           },
           mission: {
+            type: "assign",
+            title: "모둠 역할 알맞게 나누기",
+            situation: "모둠 발표를 준비해요. 친구마다 잘하는 것과 도움이 필요한 것이 달라요.",
+            instruction: "역할 카드를 어울리는 친구 칸에 끌어다 놓아요.",
+            tabletLabel: "모둠 역할 보드",
+            hint: "각 친구가 잘할 수 있는 역할과 서로 돕는 역할을 알맞게 짝지어 볼까요?",
+            learned: "나 혼자 다 하지 않고 친구들을 배려하며 모두가 함께 참여해요.",
             question: "",
             imageUrl: "",
             audioUrl: "",
-            isAiGenerated: true,
+            isAiGenerated: false,
+            slots: [
+              { id: "jiwoo", emoji: "🧑‍🎨", name: "지우", trait: "그림·글씨를 잘 써요", expectedRoleId: "draw" },
+              { id: "minsu", emoji: "🧑‍🏫", name: "민수", trait: "아이디어를 잘 말해요", expectedRoleId: "present" },
+              { id: "seoa", emoji: "🧑‍💻", name: "서아", trait: "꼼꼼하게 잘 찾아요", expectedRoleId: "search" },
+              { id: "all", emoji: "🧑‍🤝‍🧑", name: "우리 모두", trait: "서로 도우며 함께", expectedRoleId: "cheer" }
+            ],
+            roles: [
+              { id: "search", emoji: "🔎", text: "디벗으로 알맞은 자료 찾기" },
+              { id: "cheer", emoji: "🤝", text: "친구 연습 들어 주고 응원하기" },
+              { id: "present", emoji: "🎤", text: "모둠 생각 또박또박 발표하기" },
+              { id: "draw", emoji: "🎨", text: "발표 화면 예쁘게 꾸미기" }
+            ],
             choices: []
           },
           pledges: [
@@ -2324,10 +3235,25 @@
             isAiGenerated: true
           },
           mission: {
+            type: "mask",
+            title: "사진 속 개인정보 찾아 가리기",
+            situation: "학급 게시판에 현장체험학습 안내 사진을 올리려고 해요.",
+            instruction: "올리면 안 되는 개인정보만 찾아 눌러서 가려요.",
+            tabletLabel: "사진 올리기 전 확인",
+            postTitle: "현장체험학습 안내 사진",
+            hint: "이름, 전화번호, 주소처럼 나나 친구를 알 수 있는 정보를 찾아볼까요?",
+            learned: "이름·주소·전화번호 같은 개인정보는 다른 사람에게 알리거나 함부로 올리지 않아요.",
             question: "",
             imageUrl: "",
             audioUrl: "",
-            isAiGenerated: true,
+            isAiGenerated: false,
+            items: [
+              { emoji: "📛", label: "이름표", value: "김민지", isPrivate: true },
+              { emoji: "📞", label: "연락처", value: "010-0000-0000", isPrivate: true },
+              { emoji: "🏠", label: "집 주소", value: "행복아파트 101동 101호", isPrivate: true },
+              { emoji: "🌳", label: "배경", value: "공원 나무와 꽃", isPrivate: false },
+              { emoji: "📅", label: "일정", value: "5월 현장체험학습", isPrivate: false }
+            ],
             choices: []
           },
           pledges: [
@@ -2398,10 +3324,39 @@
             isAiGenerated: true
           },
           mission: {
+            type: "rewrite",
+            title: "발표 자료에 바른 출처 적기",
+            situation: "사회 발표 자료에 인터넷에서 찾은 글과 사진을 넣었어요.",
+            instruction: "출처가 빠진 줄을 눌러 바른 출처 문장으로 고쳐 써요.",
+            tabletLabel: "발표 자료 편집기",
+            slideTitle: "우리 동네 전통 시장 소개",
+            slideBody: "“전통 시장에는 신선한 과일과 따뜻한 정이 넘칩니다.”",
+            hint: "어디서 가져온 자료인지와 내 생각을 솔직하게 구분해 적어야 해요!",
+            learned: "가져온 자료의 출처를 정직하게 밝히고, 참고한 부분과 내 생각을 구분해요.",
             question: "",
             imageUrl: "",
             audioUrl: "",
-            isAiGenerated: true,
+            isAiGenerated: false,
+            blanks: [
+              {
+                id: "source",
+                tag: "출처",
+                wrongText: "인터넷 어딘가에서 찾음",
+                options: [
+                  { emoji: "📖", text: "한국관광공사 누리집 (2025)", isCorrect: true },
+                  { emoji: "💬", text: "검색해서 복사해 왔어요", isCorrect: false }
+                ]
+              },
+              {
+                id: "thought",
+                tag: "내 생각",
+                wrongText: "모두 내가 만든 걸로 적기",
+                options: [
+                  { emoji: "🙈", text: "참고한 내용은 비밀로 숨기기", isCorrect: false },
+                  { emoji: "💡", text: "앞부분은 참고, 마지막 줄은 내 생각", isCorrect: true }
+                ]
+              }
+            ],
             choices: []
           },
           pledges: [
@@ -2417,16 +3372,18 @@
        애플리케이션 상태 (메모리 안에서만 유지 · 저장소 및 서버 전송 없음)
        ========================================================================= */
     const state = {
-      screen: "start",        // "start" | "hub" | "flow" | "certificate" | "stickers" | "comics"
+      screen: "start",        // "start" | "hub" | "flow" | "certificate" | "stickers" | "comics" | "missions"
       activeValueIdx: 0,      // 0..4
       activeStep: "explain",  // "comic" | "explain" | "mission" | "pledge" | "badge"
       activeComicPanelIdx: 0, // 0..3
       galleryComicIdx: null,  // null(목록) | 0..4(재생 중)
+      galleryMissionIdx: null, // null(목록) | 0..4(체험 중)
+      galleryMissionState: {}, // 모아보기 전용 임시 상태 (학생 진행·배지에 영향 없음)
       activeStickerTab: "nameplate", // "nameplate" | "practice"
       soundEnabled: true,     // 전체 소리 켜짐/꺼짐
       earnedBadges: new Set(),
       checkedPledges: {},     // { valueId: [bool, bool, bool] }
-      missionState: {},       // { valueId: { selectedIdx, passed } }
+      missionState: {},       // { valueId: mission state }
       studentName: "",
       signatureStrokes: [],   // Array<Array<{ x: number, y: number }>> (normalized 0..1)
       currentAudio: null
@@ -2435,6 +3392,7 @@
     APP_CONTENT.values.forEach(function (v) {
       state.checkedPledges[v.id] = v.pledges.map(function () { return false; });
       state.missionState[v.id] = { selectedIdx: -1, passed: false };
+      state.galleryMissionState[v.id] = { selectedIdx: -1, passed: false };
     });
 
     const stageEl = document.getElementById("app-stage");
@@ -2442,6 +3400,7 @@
     const globalSoundBtn = document.getElementById("btn-global-sound");
     let toastTimer = null;
     let comicTimer = null;
+    let missionWrongTimer = null;
     let comicRunToken = 0;
 
     function updateGlobalSoundButton() {
@@ -2650,8 +3609,21 @@
     }
 
     function hasMissionContent(val) {
+      if (!val.mission) return false;
+      const t = val.mission.type;
+      if (t === "order" || t === "dismiss" || t === "mask") {
+        return Array.isArray(val.mission.items) && val.mission.items.length > 0;
+      }
+      if (t === "assign") {
+        return (
+          Array.isArray(val.mission.slots) && val.mission.slots.length > 0 &&
+          Array.isArray(val.mission.roles) && val.mission.roles.length > 0
+        );
+      }
+      if (t === "rewrite") {
+        return Array.isArray(val.mission.blanks) && val.mission.blanks.length > 0;
+      }
       return Boolean(
-        val.mission &&
         val.mission.question &&
         Array.isArray(val.mission.choices) &&
         val.mission.choices.length > 0
@@ -2770,6 +3742,7 @@
     function render() {
       stopCurrentAudio();
       stopComicTimer();
+      clearMissionWrongTimer();
       if (state.screen === "start") {
         renderStartScreen();
       } else if (state.screen === "hub") {
@@ -2782,6 +3755,8 @@
         renderStickerScreen();
       } else if (state.screen === "comics") {
         renderComicGalleryScreen();
+      } else if (state.screen === "missions") {
+        renderMissionGalleryScreen();
       }
     }
 
@@ -2826,6 +3801,7 @@
           "</div>" +
           '<div class="start-bottom-bar">' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-open-comics">만화 모아보기</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-open-missions">미션 모아보기</button>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-open-stickers">스티커 인쇄</button>' +
           "</div>" +
         "</section>";
@@ -2839,6 +3815,12 @@
         state.galleryComicIdx = null;
         state.activeComicPanelIdx = 0;
         state.screen = "comics";
+        render();
+      });
+
+      document.getElementById("btn-open-missions").addEventListener("click", function () {
+        state.galleryMissionIdx = null;
+        state.screen = "missions";
         render();
       });
 
@@ -3036,37 +4018,47 @@
         footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next">다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
       }
 
-      /* Step 3: 상황 미션 (추후 내용이 채워지면 자동 활성화) */
+      /* Step 3: 상황 미션 */
       else if (state.activeStep === "mission") {
         const mState = state.missionState[val.id];
-        const choicesHtml = val.mission.choices.map(function (c, i) {
-          let cls = "";
-          if (mState.selectedIdx === i) {
-            cls = c.isCorrect ? "is-correct" : "is-wrong";
-          }
-          return '<button type="button" class="mission-choice-btn ' + cls + '" data-mission-choice="' + i + '">' + escapeHtml(c.text) + "</button>";
-        }).join("");
-
-        const selectedChoice = mState.selectedIdx >= 0 ? val.mission.choices[mState.selectedIdx] : null;
-        const missionImgHtml = val.mission.imageUrl
-          ? '<div style="text-align:center;"><img class="explain-media-img" style="max-height:22cqh;" src="' + escapeHtml(val.mission.imageUrl) + '" alt="상황 미션 그림" />' +
-            (val.mission.isAiGenerated ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>" : "") + "</div>"
-          : "";
-
-        bodyHtml =
-          '<div class="clay-card flow-card">' +
-            '<div class="mission-wrap">' +
-              '<span class="step-kicker">핵심 가치 0' + val.order + " · 상황 미션</span>" +
-              '<h2 class="mission-question">' + escapeHtml(val.mission.question) + "</h2>" +
-              missionImgHtml +
-              renderAudioButtonHtml(val.mission.audioUrl, val.mission.isAiGenerated) +
-              '<div class="mission-choices">' + choicesHtml + "</div>" +
-              '<p class="mission-feedback">' + (selectedChoice ? escapeHtml(selectedChoice.feedback || (selectedChoice.isCorrect ? "잘 골랐어요!" : "다시 생각해 볼까요?")) : "알맞은 행동을 골라 보세요.") + "</p>" +
-            "</div>" +
-          "</div>";
-
         const nextStep = steps[stepIdx + 1];
-        footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next" ' + (mState.passed ? "" : "disabled") + '>다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
+        const interactiveTypes = ["order", "dismiss", "assign", "mask", "rewrite"];
+
+        if (interactiveTypes.includes(val.mission.type)) {
+          bodyHtml = buildMissionCardHtml(val, mState, {
+            actionBtnId: "btn-mission-to-pledge",
+            actionLabel: "약속 보러 가기"
+          });
+          footerRightHtml = "";
+        } else {
+          const choicesHtml = val.mission.choices.map(function (c, i) {
+            let cls = "";
+            if (mState.selectedIdx === i) {
+              cls = c.isCorrect ? "is-correct" : "is-wrong";
+            }
+            return '<button type="button" class="mission-choice-btn ' + cls + '" data-mission-choice="' + i + '">' + escapeHtml(c.text) + "</button>";
+          }).join("");
+
+          const selectedChoice = mState.selectedIdx >= 0 ? val.mission.choices[mState.selectedIdx] : null;
+          const missionImgHtml = val.mission.imageUrl
+            ? '<div style="text-align:center;"><img class="explain-media-img" style="max-height:22cqh;" src="' + escapeHtml(val.mission.imageUrl) + '" alt="상황 미션 그림" />' +
+              (val.mission.isAiGenerated ? '<div class="ai-credit">' + escapeHtml(APP_CONTENT.aiCreditText) + "</div>" : "") + "</div>"
+            : "";
+
+          bodyHtml =
+            '<div class="clay-card flow-card">' +
+              '<div class="mission-wrap">' +
+                '<span class="step-kicker">핵심 가치 0' + val.order + " · 상황 미션</span>" +
+                '<h2 class="mission-question">' + escapeHtml(val.mission.question) + "</h2>" +
+                missionImgHtml +
+                renderAudioButtonHtml(val.mission.audioUrl, val.mission.isAiGenerated) +
+                '<div class="mission-choices">' + choicesHtml + "</div>" +
+                '<p class="mission-feedback">' + (selectedChoice ? escapeHtml(selectedChoice.feedback || (selectedChoice.isCorrect ? "잘 골랐어요!" : "다시 생각해 볼까요?")) : "알맞은 행동을 골라 보세요.") + "</p>" +
+              "</div>" +
+            "</div>";
+
+          footerRightHtml = '<button type="button" class="btn btn-primary" id="btn-step-next" ' + (mState.passed ? "" : "disabled") + '>다음: ' + escapeHtml(STEP_LABELS[nextStep]) + "</button>";
+        }
       }
 
       /* Step 4: 약속 체크 (가치당 3개 + 약속 아래 작은 회색 출처) */
@@ -3256,6 +4248,23 @@
           render();
         });
       });
+
+      if (state.activeStep === "mission" && ["order", "dismiss", "assign", "mask", "rewrite"].includes(val.mission.type)) {
+        bindMissionCardEvents(
+          stageEl,
+          val,
+          state.missionState[val.id],
+          function () { renderFlowScreen(); },
+          function () {
+            const nextStep = steps[stepIdx + 1];
+            if (nextStep) {
+              state.activeStep = nextStep;
+              render();
+            }
+          },
+          { actionBtnId: "btn-mission-to-pledge" }
+        );
+      }
 
       stageEl.querySelectorAll("[data-toggle-pledge]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -4431,6 +5440,692 @@
       });
 
       startComicPanelPlayback(val, [], 0, true);
+    }
+
+    /* =========================================================================
+       7. 상황 미션 공용 렌더러 & 인터랙션 + 미션 모아보기 (학생 진행·배지 무영향)
+       ========================================================================= */
+    const MISSION_GALLERY_ICONS = {
+      agency: "🗂️",
+      purpose: "🔔",
+      inclusion: "🤝",
+      safety: "🔒",
+      transparency: "📖"
+    };
+    const MISSION_GALLERY_SUBS = {
+      order: "순서대로 누르기",
+      dismiss: "알림 ✕ 닫기",
+      assign: "끌어다 놓기",
+      mask: "찾아 눌러 가리기",
+      rewrite: "바른 문장으로 고치기"
+    };
+
+    function clearMissionWrongTimer() {
+      if (missionWrongTimer) {
+        clearTimeout(missionWrongTimer);
+        missionWrongTimer = null;
+      }
+      const strayGhost = document.querySelector(".assign-drag-ghost");
+      if (strayGhost) strayGhost.remove();
+    }
+
+    function scheduleWrongReset(containerEl, mState, key, selector, wrongVal) {
+      clearMissionWrongTimer();
+      missionWrongTimer = setTimeout(function () {
+        missionWrongTimer = null;
+        if (mState[key] === wrongVal) {
+          mState[key] = typeof wrongVal === "number" ? -1 : "";
+          const el = containerEl.querySelector(selector);
+          if (el) el.classList.remove("is-wrong");
+        }
+      }, 850);
+    }
+
+    function buildMissionResultHtml(val, mState, isDone, idleText, options) {
+      const actionBtnId = (options && options.actionBtnId) || "btn-mission-action";
+      const actionLabel = (options && options.actionLabel) || "약속 보러 가기";
+      let resultCls = "sm-result is-idle";
+      let resultInner = '<div class="sm-result-copy"><span class="sm-result-text">' + escapeHtml(idleText) + "</span></div>";
+
+      if (isDone) {
+        resultCls = "sm-result is-done";
+        resultInner =
+          '<div class="sm-result-copy">' +
+            '<span class="sm-result-title">미션 완료!</span>' +
+            '<span class="sm-result-text">' + escapeHtml(val.mission.learned) + "</span>" +
+          "</div>" +
+          '<button type="button" class="btn btn-primary btn-sm" id="' + escapeHtml(actionBtnId) + '">' + escapeHtml(actionLabel) + "</button>";
+      } else if (mState.showHint) {
+        resultCls = "sm-result is-hint";
+        resultInner =
+          '<div class="sm-result-copy">' +
+            '<span class="sm-result-text">힌트: ' + escapeHtml(val.mission.hint) + "</span>" +
+          "</div>";
+      }
+      return '<div class="' + resultCls + '" role="status" aria-live="polite">' + resultInner + "</div>";
+    }
+
+    function buildMissionCardHtml(val, mState, options) {
+      const m = val.mission;
+      let statusText = "";
+      let innerHtml = "";
+      let isDone = false;
+      let idleText = "";
+
+      if (m.type === "order") {
+        const items = m.items || [];
+        const picked = Array.isArray(mState.pickedOrders) ? mState.pickedOrders : [];
+        const nextNum = picked.length + 1;
+        isDone = picked.length >= items.length;
+        mState.passed = isDone;
+        statusText = isDone ? (items.length + " / " + items.length + " 완료!") : (nextNum + "번 고르는 중");
+        idleText = "지금은 " + nextNum + "번에 올 카드를 눌러 보세요.";
+
+        let slotsHtml = "";
+        for (let s = 1; s <= items.length; s++) {
+          const matched = picked.includes(s)
+            ? items.find(function (it) { return it.correctOrder === s; })
+            : null;
+          const slotCls = matched ? "is-filled" : (s === nextNum ? "is-next" : "");
+          slotsHtml +=
+            '<div class="order-slot ' + slotCls + '">' +
+              '<span class="order-slot-num">' + s + "</span>" +
+              '<span class="order-slot-content">' +
+                (matched
+                  ? '<span class="order-slot-emoji" aria-hidden="true">' + matched.emoji + "</span><span>" + escapeHtml(matched.shortLabel || matched.text) + "</span>"
+                  : (s === nextNum ? "여기를 채워요" : "빈 칸")) +
+              "</span>" +
+            "</div>";
+          if (s < items.length) {
+            slotsHtml += '<span class="order-slot-arrow" aria-hidden="true">→</span>';
+          }
+        }
+
+        const cardsHtml = items.map(function (it, i) {
+          const isCorrect = picked.includes(it.correctOrder);
+          const isWrong = mState.wrongIdx === i;
+          const btnCls = "order-task-btn" + (isCorrect ? " is-correct" : "") + (isWrong ? " is-wrong" : "");
+          return (
+            '<button type="button" class="' + btnCls + '" data-order-item="' + i + '" ' + (isCorrect ? "disabled" : "") + ">" +
+              '<span class="order-task-emoji" aria-hidden="true">' + it.emoji + "</span>" +
+              '<span class="order-task-text">' + escapeHtml(it.text) + "</span>" +
+              (isCorrect ? '<span class="order-task-badge" aria-label="' + it.correctOrder + '번 완료">' + it.correctOrder + "</span>" : "") +
+            "</button>"
+          );
+        }).join("");
+
+        innerHtml =
+          '<div class="order-slots-row">' + slotsHtml + "</div>" +
+          '<div class="order-cards-grid">' + cardsHtml + "</div>";
+      }
+
+      else if (m.type === "dismiss") {
+        const items = m.items || [];
+        const dismissed = Array.isArray(mState.dismissedIdxs) ? mState.dismissedIdxs : [];
+        const targetCount = items.filter(function (it) { return it.shouldClose; }).length;
+        isDone = dismissed.length >= targetCount;
+        mState.passed = isDone;
+        statusText = isDone ? (targetCount + " / " + targetCount + " 정리 완료!") : ("닫은 알림 " + dismissed.length + " / " + targetCount);
+        idleText = "공부와 상관없는 알림 " + (targetCount - dismissed.length) + "개를 더 찾아 ✕를 눌러요.";
+
+        const rowsHtml = items.map(function (it, i) {
+          const isClosed = dismissed.includes(i);
+          const isWrong = mState.wrongIdx === i;
+          const rowCls = "notif-row" + (isClosed ? " is-dismissed" : "") + (isWrong ? " is-wrong" : "");
+          return (
+            '<div class="' + rowCls + '" data-notif-row="' + i + '">' +
+              '<span class="notif-emoji" aria-hidden="true">' + (isClosed ? "✅" : it.emoji) + "</span>" +
+              '<div class="notif-copy">' +
+                '<span class="notif-sender">' + escapeHtml(it.sender) + "</span>" +
+                '<span class="notif-body">' + escapeHtml(isClosed ? "닫음 완료!" : it.body) + "</span>" +
+              "</div>" +
+              '<button type="button" class="notif-close-btn" data-dismiss-item="' + i + '" ' + (isClosed ? "disabled" : "") + ' aria-label="' + escapeHtml(it.sender + " 알림 닫기") + '">' +
+                (isClosed ? "완료" : "✕") +
+              "</button>" +
+            "</div>"
+          );
+        }).join("");
+
+        innerHtml = '<div class="notif-list">' + rowsHtml + "</div>";
+      }
+
+      else if (m.type === "assign") {
+        const slots = m.slots || [];
+        const roles = m.roles || [];
+        const assignments = mState.assignments && typeof mState.assignments === "object" ? mState.assignments : {};
+        const selectedRoleId = mState.selectedRoleId || "";
+        const doneCount = slots.filter(function (sl) { return Boolean(assignments[sl.id]); }).length;
+        isDone = doneCount >= slots.length;
+        mState.passed = isDone;
+        statusText = isDone ? (slots.length + " / " + slots.length + " 배정 완료!") : ("나눈 역할 " + doneCount + " / " + slots.length);
+        idleText = selectedRoleId
+          ? "이제 어울리는 친구 칸을 눌러 역할을 놓아요."
+          : "역할 카드를 친구 칸으로 끌어다 놓거나 눌러서 선택해요.";
+
+        const slotsHtml = slots.map(function (sl) {
+          const assignedRoleId = assignments[sl.id];
+          const assignedRole = assignedRoleId ? roles.find(function (r) { return r.id === assignedRoleId; }) : null;
+          const isWrong = mState.wrongSlotId === sl.id;
+          const cls = "assign-slot" +
+            (assignedRole ? " is-filled" : (selectedRoleId ? " is-drop-ready" : "")) +
+            (isWrong ? " is-wrong" : "");
+          return (
+            '<div class="' + cls + '" data-assign-slot="' + escapeHtml(sl.id) + '" role="button" tabindex="' + (assignedRole ? "-1" : "0") + '">' +
+              '<span class="assign-buddy-emoji" aria-hidden="true">' + sl.emoji + "</span>" +
+              '<span class="assign-buddy-name">' + escapeHtml(sl.name) + "</span>" +
+              '<span class="assign-buddy-trait">' + escapeHtml(sl.trait) + "</span>" +
+              '<div class="assign-slot-dropzone">' +
+                (assignedRole ? (assignedRole.emoji + " " + escapeHtml(assignedRole.text)) : "여기에 놓기") +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        const assignedRoleIds = Object.keys(assignments).map(function (k) { return assignments[k]; });
+        const rolesHtml = roles.map(function (r) {
+          const isAssigned = assignedRoleIds.includes(r.id);
+          const isSelected = selectedRoleId === r.id && !isAssigned;
+          const cls = "assign-role-card" + (isAssigned ? " is-assigned" : "") + (isSelected ? " is-selected" : "");
+          return (
+            '<button type="button" class="' + cls + '" data-assign-role="' + escapeHtml(r.id) + '" ' + (isAssigned ? "disabled" : "") + ">" +
+              '<span class="assign-role-emoji" aria-hidden="true">' + r.emoji + "</span>" +
+              '<span class="assign-role-text">' + escapeHtml(r.text) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        innerHtml =
+          '<div class="assign-board">' +
+            '<div class="assign-slots-grid">' + slotsHtml + "</div>" +
+            '<div class="assign-tray">' + rolesHtml + "</div>" +
+          "</div>";
+      }
+
+      else if (m.type === "mask") {
+        const items = m.items || [];
+        const masked = Array.isArray(mState.maskedIdxs) ? mState.maskedIdxs : [];
+        const targetCount = items.filter(function (it) { return it.isPrivate; }).length;
+        isDone = masked.length >= targetCount;
+        mState.passed = isDone;
+        statusText = isDone ? (targetCount + " / " + targetCount + " 가림 완료!") : ("가린 정보 " + masked.length + " / " + targetCount);
+        idleText = "개인정보 " + (targetCount - masked.length) + "개를 더 찾아 눌러서 가려요.";
+
+        const hotspotsHtml = items.map(function (it, i) {
+          const isMasked = masked.includes(i);
+          const isWrong = mState.wrongIdx === i;
+          const cls = "mask-hotspot" + (isMasked ? " is-masked" : "") + (isWrong ? " is-wrong" : "");
+          return (
+            '<button type="button" class="' + cls + '" data-mask-item="' + i + '" ' + (isMasked ? "disabled" : "") + ">" +
+              '<span class="mask-hotspot-emoji" aria-hidden="true">' + (isMasked ? "🔒" : it.emoji) + "</span>" +
+              '<div class="mask-hotspot-copy">' +
+                '<span class="mask-hotspot-label">' + escapeHtml(it.label) + "</span>" +
+                '<span class="mask-hotspot-value">' + escapeHtml(isMasked ? "가림 완료!" : it.value) + "</span>" +
+              "</div>" +
+            "</button>"
+          );
+        }).join("");
+
+        innerHtml =
+          '<div class="photo-post-card">' +
+            '<div class="photo-post-head">' +
+              '<span class="photo-post-title"><span aria-hidden="true">🖼️</span> ' + escapeHtml(m.postTitle || "올릴 사진") + "</span>" +
+              '<span class="photo-post-badge">' + (isDone ? "올려도 안전해요" : "올리기 전 확인 중") + "</span>" +
+            "</div>" +
+            '<div class="photo-scene-grid">' + hotspotsHtml + "</div>" +
+          "</div>";
+      }
+
+      else if (m.type === "rewrite") {
+        const blanks = m.blanks || [];
+        const fixedMap = mState.fixedBlanks && typeof mState.fixedBlanks === "object" ? mState.fixedBlanks : {};
+        const fixedCount = blanks.filter(function (b) { return Boolean(fixedMap[b.id]); }).length;
+        isDone = fixedCount >= blanks.length;
+        mState.passed = isDone;
+
+        let activeBlankIdx = typeof mState.activeBlankIdx === "number" ? mState.activeBlankIdx : 0;
+        if (!blanks[activeBlankIdx] || fixedMap[blanks[activeBlankIdx].id]) {
+          const nextOpen = blanks.findIndex(function (b) { return !fixedMap[b.id]; });
+          activeBlankIdx = nextOpen >= 0 ? nextOpen : 0;
+          mState.activeBlankIdx = activeBlankIdx;
+        }
+        const activeBlank = blanks[activeBlankIdx];
+
+        statusText = isDone ? (blanks.length + " / " + blanks.length + " 수정 완료!") : ("고친 줄 " + fixedCount + " / " + blanks.length);
+        idleText = isDone
+          ? ""
+          : "지금은 [" + activeBlank.tag + "] 줄에 들어갈 바른 문장을 아래에서 골라요.";
+
+        const blanksHtml = blanks.map(function (b, idx) {
+          const fixedText = fixedMap[b.id];
+          const isActive = !isDone && idx === activeBlankIdx;
+          const cls = "slide-blank-row" + (fixedText ? " is-fixed" : (isActive ? " is-active" : ""));
+          return (
+            '<button type="button" class="' + cls + '" data-rewrite-blank="' + idx + '" ' + (fixedText ? "disabled" : "") + ">" +
+              '<span class="slide-blank-tag">' + (fixedText ? "✓ " : "✎ ") + escapeHtml(b.tag) + ":</span>" +
+              '<span class="slide-blank-text">' + escapeHtml(fixedText || b.wrongText) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        const optionsHtml = activeBlank.options.map(function (opt, oIdx) {
+          const isChosenCorrect = Boolean(fixedMap[activeBlank.id] && opt.isCorrect);
+          const isWrong = mState.wrongIdx === oIdx;
+          const cls = "rewrite-choice-btn" + (isChosenCorrect ? " is-correct" : "") + (isWrong ? " is-wrong" : "");
+          return (
+            '<button type="button" class="' + cls + '" data-rewrite-opt="' + oIdx + '" ' + (isDone ? "disabled" : "") + ">" +
+              '<span class="rewrite-choice-emoji" aria-hidden="true">' + opt.emoji + "</span>" +
+              '<span class="rewrite-choice-text">' + escapeHtml(opt.text) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        innerHtml =
+          '<div class="slide-editor">' +
+            '<div class="slide-preview-card">' +
+              '<div class="slide-preview-title"><span aria-hidden="true">📊</span> ' + escapeHtml(m.slideTitle || "발표 자료") + "</div>" +
+              '<p class="slide-preview-body">' + escapeHtml(m.slideBody || "") + "</p>" +
+              '<div class="slide-blank-list">' + blanksHtml + "</div>" +
+            "</div>" +
+            '<div class="rewrite-choices-grid">' + optionsHtml + "</div>" +
+          "</div>";
+      }
+
+      return (
+        '<div class="clay-card flow-card flow-card--mission">' +
+          '<div class="sm-header">' +
+            '<div class="sm-title-row">' +
+              '<span class="sm-tag">미션</span>' +
+              '<h2 class="sm-title">' + escapeHtml(m.title) + "</h2>" +
+            "</div>" +
+            '<p class="sm-situation">' + escapeHtml(m.situation) + "</p>" +
+            '<p class="sm-instruction">' + escapeHtml(m.instruction) + "</p>" +
+          "</div>" +
+          '<div class="dbot-frame" aria-label="디벗 화면">' +
+            '<div class="dbot-topbar">' +
+              '<span class="dbot-app-name"><span aria-hidden="true">📱</span> ' + escapeHtml(m.tabletLabel || "디벗 화면") + "</span>" +
+              '<span class="dbot-status">' + escapeHtml(statusText) + "</span>" +
+              '<span class="dbot-camera" aria-hidden="true"></span>' +
+            "</div>" +
+            innerHtml +
+          "</div>" +
+          buildMissionResultHtml(val, mState, isDone, idleText, options) +
+        "</div>"
+      );
+    }
+
+    function bindMissionCardEvents(containerEl, val, mState, onUpdate, onAction, options) {
+      const m = val.mission;
+      const actionBtnId = (options && options.actionBtnId) || "btn-mission-action";
+
+      if (m.type === "order") {
+        containerEl.querySelectorAll("[data-order-item]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const iIdx = Number(btn.getAttribute("data-order-item"));
+            const item = m.items[iIdx];
+            if (!Array.isArray(mState.pickedOrders)) mState.pickedOrders = [];
+            if (!item || mState.pickedOrders.includes(item.correctOrder)) return;
+            clearMissionWrongTimer();
+
+            const expectedOrder = mState.pickedOrders.length + 1;
+            if (item.correctOrder === expectedOrder) {
+              mState.pickedOrders.push(item.correctOrder);
+              mState.wrongIdx = -1;
+              mState.showHint = false;
+              mState.passed = mState.pickedOrders.length >= m.items.length;
+              onUpdate();
+            } else {
+              mState.wrongIdx = iIdx;
+              mState.showHint = true;
+              onUpdate();
+              scheduleWrongReset(containerEl, mState, "wrongIdx", '[data-order-item="' + iIdx + '"]', iIdx);
+            }
+          });
+        });
+      }
+
+      else if (m.type === "dismiss") {
+        containerEl.querySelectorAll("[data-dismiss-item]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const iIdx = Number(btn.getAttribute("data-dismiss-item"));
+            const item = m.items[iIdx];
+            if (!Array.isArray(mState.dismissedIdxs)) mState.dismissedIdxs = [];
+            if (!item || mState.dismissedIdxs.includes(iIdx)) return;
+            clearMissionWrongTimer();
+
+            if (item.shouldClose) {
+              mState.dismissedIdxs.push(iIdx);
+              mState.wrongIdx = -1;
+              mState.showHint = false;
+              const targetCount = m.items.filter(function (it) { return it.shouldClose; }).length;
+              mState.passed = mState.dismissedIdxs.length >= targetCount;
+              onUpdate();
+            } else {
+              mState.wrongIdx = iIdx;
+              mState.showHint = true;
+              onUpdate();
+              scheduleWrongReset(containerEl, mState, "wrongIdx", '[data-notif-row="' + iIdx + '"]', iIdx);
+            }
+          });
+        });
+      }
+
+      else if (m.type === "assign") {
+        if (!mState.assignments || typeof mState.assignments !== "object") {
+          mState.assignments = {};
+        }
+
+        function tryAssign(roleId, slotId) {
+          const slot = m.slots.find(function (sl) { return sl.id === slotId; });
+          if (!slot || mState.assignments[slotId]) return;
+          clearMissionWrongTimer();
+
+          if (slot.expectedRoleId === roleId) {
+            mState.assignments[slotId] = roleId;
+            mState.selectedRoleId = "";
+            mState.wrongSlotId = "";
+            mState.showHint = false;
+            mState.passed = m.slots.every(function (sl) { return Boolean(mState.assignments[sl.id]); });
+            onUpdate();
+          } else {
+            mState.selectedRoleId = "";
+            mState.wrongSlotId = slotId;
+            mState.showHint = true;
+            onUpdate();
+            scheduleWrongReset(containerEl, mState, "wrongSlotId", '[data-assign-slot="' + slotId + '"]', slotId);
+          }
+        }
+
+        /* Drag-and-drop via Pointer Events (works smoothly with both mouse & tablet touch) + tap fallback */
+        containerEl.querySelectorAll("[data-assign-role]").forEach(function (cardBtn) {
+          cardBtn.addEventListener("pointerdown", function (ev) {
+            if (ev.button && ev.button !== 0) return;
+            const roleId = cardBtn.getAttribute("data-assign-role");
+            const role = m.roles.find(function (r) { return r.id === roleId; });
+            if (!role) return;
+            const alreadyAssigned = Object.keys(mState.assignments).some(function (k) {
+              return mState.assignments[k] === roleId;
+            });
+            if (alreadyAssigned) return;
+
+            const startX = ev.clientX;
+            const startY = ev.clientY;
+            let dragged = false;
+            let ghost = null;
+            let hoveredSlot = null;
+
+            function moveHandler(moveEv) {
+              const dx = moveEv.clientX - startX;
+              const dy = moveEv.clientY - startY;
+              if (!dragged && Math.hypot(dx, dy) > 8) {
+                dragged = true;
+                cardBtn.classList.add("is-dragging");
+                ghost = document.createElement("div");
+                ghost.className = "assign-drag-ghost";
+                ghost.textContent = role.emoji + " " + role.text;
+                document.body.appendChild(ghost);
+              }
+              if (dragged && ghost) {
+                moveEv.preventDefault();
+                ghost.style.left = moveEv.clientX + "px";
+                ghost.style.top = moveEv.clientY + "px";
+                ghost.style.visibility = "hidden";
+                const elBelow = document.elementFromPoint(moveEv.clientX, moveEv.clientY);
+                ghost.style.visibility = "visible";
+                const nextSlot = elBelow ? elBelow.closest("[data-assign-slot]") : null;
+                if (hoveredSlot && hoveredSlot !== nextSlot) {
+                  hoveredSlot.classList.remove("is-drop-hover");
+                }
+                hoveredSlot = nextSlot;
+                if (hoveredSlot && !hoveredSlot.classList.contains("is-filled")) {
+                  hoveredSlot.classList.add("is-drop-hover");
+                }
+              }
+            }
+
+            function upHandler() {
+              window.removeEventListener("pointermove", moveHandler);
+              window.removeEventListener("pointerup", upHandler);
+              window.removeEventListener("pointercancel", upHandler);
+              cardBtn.classList.remove("is-dragging");
+              if (ghost) {
+                ghost.remove();
+                ghost = null;
+              }
+              if (hoveredSlot) {
+                hoveredSlot.classList.remove("is-drop-hover");
+              }
+
+              if (dragged) {
+                if (hoveredSlot) {
+                  tryAssign(roleId, hoveredSlot.getAttribute("data-assign-slot"));
+                }
+              } else {
+                mState.selectedRoleId = (mState.selectedRoleId === roleId) ? "" : roleId;
+                mState.wrongSlotId = "";
+                onUpdate();
+              }
+            }
+
+            window.addEventListener("pointermove", moveHandler, { passive: false });
+            window.addEventListener("pointerup", upHandler);
+            window.addEventListener("pointercancel", upHandler);
+          });
+        });
+
+        containerEl.querySelectorAll("[data-assign-slot]").forEach(function (slotEl) {
+          slotEl.addEventListener("click", function () {
+            if (!mState.selectedRoleId) return;
+            tryAssign(mState.selectedRoleId, slotEl.getAttribute("data-assign-slot"));
+          });
+        });
+      }
+
+      else if (m.type === "mask") {
+        containerEl.querySelectorAll("[data-mask-item]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const iIdx = Number(btn.getAttribute("data-mask-item"));
+            const item = m.items[iIdx];
+            if (!Array.isArray(mState.maskedIdxs)) mState.maskedIdxs = [];
+            if (!item || mState.maskedIdxs.includes(iIdx)) return;
+            clearMissionWrongTimer();
+
+            if (item.isPrivate) {
+              mState.maskedIdxs.push(iIdx);
+              mState.wrongIdx = -1;
+              mState.showHint = false;
+              const targetCount = m.items.filter(function (it) { return it.isPrivate; }).length;
+              mState.passed = mState.maskedIdxs.length >= targetCount;
+              onUpdate();
+            } else {
+              mState.wrongIdx = iIdx;
+              mState.showHint = true;
+              onUpdate();
+              scheduleWrongReset(containerEl, mState, "wrongIdx", '[data-mask-item="' + iIdx + '"]', iIdx);
+            }
+          });
+        });
+      }
+
+      else if (m.type === "rewrite") {
+        if (!mState.fixedBlanks || typeof mState.fixedBlanks !== "object") {
+          mState.fixedBlanks = {};
+        }
+
+        containerEl.querySelectorAll("[data-rewrite-blank]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const bIdx = Number(btn.getAttribute("data-rewrite-blank"));
+            const blank = m.blanks[bIdx];
+            if (!blank || mState.fixedBlanks[blank.id]) return;
+            mState.activeBlankIdx = bIdx;
+            mState.wrongIdx = -1;
+            onUpdate();
+          });
+        });
+
+        containerEl.querySelectorAll("[data-rewrite-opt]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const oIdx = Number(btn.getAttribute("data-rewrite-opt"));
+            const activeIdx = typeof mState.activeBlankIdx === "number" ? mState.activeBlankIdx : 0;
+            const blank = m.blanks[activeIdx];
+            if (!blank || mState.fixedBlanks[blank.id]) return;
+            const opt = blank.options[oIdx];
+            if (!opt) return;
+            clearMissionWrongTimer();
+
+            if (opt.isCorrect) {
+              mState.fixedBlanks[blank.id] = opt.text;
+              mState.wrongIdx = -1;
+              mState.showHint = false;
+              const nextOpen = m.blanks.findIndex(function (b) { return !mState.fixedBlanks[b.id]; });
+              if (nextOpen >= 0) {
+                mState.activeBlankIdx = nextOpen;
+              }
+              mState.passed = m.blanks.every(function (b) { return Boolean(mState.fixedBlanks[b.id]); });
+              onUpdate();
+            } else {
+              mState.wrongIdx = oIdx;
+              mState.showHint = true;
+              onUpdate();
+              scheduleWrongReset(containerEl, mState, "wrongIdx", '[data-rewrite-opt="' + oIdx + '"]', oIdx);
+            }
+          });
+        });
+      }
+
+      const actionBtn = document.getElementById(actionBtnId);
+      if (actionBtn) {
+        actionBtn.addEventListener("click", function () {
+          clearMissionWrongTimer();
+          if (typeof onAction === "function") onAction();
+        });
+      }
+    }
+
+    function renderMissionGalleryScreen() {
+      stopCurrentAudio();
+      stopComicTimer();
+      clearMissionWrongTimer();
+
+      if (state.galleryMissionIdx === null) {
+        const cardsHtml = APP_CONTENT.values.map(function (v, idx) {
+          const m = v.mission || {};
+          const icon = MISSION_GALLERY_ICONS[v.id] || "🎮";
+          const sub = MISSION_GALLERY_SUBS[m.type] || "상황 미션 하기";
+          const styleVars =
+            "--gallery-light:" + v.theme.light +
+            ";--gallery-tint:" + v.theme.tint +
+            ";--gallery-ink:" + v.theme.ink + ";";
+          return (
+            '<button type="button" class="gallery-card" style="' + styleVars + '" data-open-mission="' + idx + '">' +
+              '<div class="gallery-thumb gallery-thumb--mission" aria-hidden="true">' + icon + "</div>" +
+              '<span class="gallery-card-num">0' + v.order + " · " + escapeHtml(v.name) + "</span>" +
+              '<span class="gallery-card-title" style="font-size:clamp(14px,1.4cqw,19px);">' + escapeHtml(m.title || v.name) + "</span>" +
+              '<span class="gallery-card-sub">' + escapeHtml(sub) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        stageEl.innerHTML =
+          '<section class="screen">' +
+            '<header class="topbar">' +
+              '<div class="topbar-left">' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-mission-gallery-home">← 처음으로</button>' +
+                '<span class="topbar-brand">미션 모아보기</span>' +
+                '<span class="topbar-sep" aria-hidden="true">·</span>' +
+                '<span class="topbar-sub">' + escapeHtml(APP_CONTENT.schoolName) + "</span>" +
+              "</div>" +
+            "</header>" +
+            '<div class="clay-card gallery-board">' +
+              '<div class="gallery-grid">' + cardsHtml + "</div>" +
+            "</div>" +
+          "</section>";
+
+        document.getElementById("btn-mission-gallery-home").addEventListener("click", function () {
+          state.screen = "start";
+          render();
+        });
+
+        stageEl.querySelectorAll("[data-open-mission]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-open-mission"));
+            const val = APP_CONTENT.values[idx];
+            state.galleryMissionState[val.id] = { selectedIdx: -1, passed: false };
+            state.galleryMissionIdx = idx;
+            renderMissionGalleryScreen();
+          });
+        });
+        return;
+      }
+
+      const val = APP_CONTENT.values[state.galleryMissionIdx];
+      const gmState = state.galleryMissionState[val.id];
+      const flowThemeStyle =
+        "--flow-accent:" + val.theme.main +
+        ";--flow-accent-light:" + val.theme.light +
+        ";--flow-accent-dark:" + (val.theme.dark || val.theme.main) +
+        ";--flow-accent-ink:" + val.theme.ink +
+        ";--flow-btn-ink:" + (val.theme.btnInk || "#ffffff") +
+        ";--flow-accent-shadow:" + val.theme.shadow +
+        ";--flow-tint:" + val.theme.tint +
+        ";--flow-inner:" + val.theme.inner + ";";
+
+      stageEl.innerHTML =
+        '<section class="screen is-value-flow" style="' + flowThemeStyle + '">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-mission-gallery-list">← 미션 목록</button>' +
+              '<span class="topbar-brand">' + escapeHtml(val.order + ". " + val.name) + "</span>" +
+              '<span class="topbar-sep" aria-hidden="true">·</span>' +
+              '<span class="topbar-sub">상황 미션 체험</span>' +
+            "</div>" +
+          "</header>" +
+          '<div class="flow-body">' +
+            buildMissionCardHtml(val, gmState, {
+              actionBtnId: "btn-gallery-mission-done",
+              actionLabel: "미션 목록으로"
+            }) +
+          "</div>" +
+        "</section>";
+
+      document.getElementById("btn-mission-gallery-list").addEventListener("click", function () {
+        state.galleryMissionIdx = null;
+        renderMissionGalleryScreen();
+      });
+
+      function refreshGalleryMission() {
+        const activeVal = APP_CONTENT.values[state.galleryMissionIdx];
+        if (!activeVal) return;
+        const bodyEl = stageEl.querySelector(".flow-body");
+        if (bodyEl) {
+          bodyEl.innerHTML = buildMissionCardHtml(activeVal, gmState, {
+            actionBtnId: "btn-gallery-mission-done",
+            actionLabel: "미션 목록으로"
+          });
+          bindMissionCardEvents(
+            bodyEl,
+            activeVal,
+            gmState,
+            refreshGalleryMission,
+            function () {
+              state.galleryMissionIdx = null;
+              renderMissionGalleryScreen();
+            },
+            { actionBtnId: "btn-gallery-mission-done" }
+          );
+        }
+      }
+
+      bindMissionCardEvents(
+        stageEl.querySelector(".flow-body") || stageEl,
+        val,
+        gmState,
+        refreshGalleryMission,
+        function () {
+          state.galleryMissionIdx = null;
+          renderMissionGalleryScreen();
+        },
+        { actionBtnId: "btn-gallery-mission-done" }
+      );
     }
 
     /* 초기 실행 */
